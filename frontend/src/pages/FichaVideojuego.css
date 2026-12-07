@@ -1,0 +1,72 @@
+.ficha-videojuego {
+    max-width: 48rem;
+    margin-block-start: var(--espacio-medio);
+    padding: clamp(1rem, 4vw, 2rem);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 0.75rem;
+}
+
+.ficha-videojuego__caratula {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    margin-block-end: var(--espacio-medio);
+    border-radius: 0.75rem;
+}
+
+.ficha-videojuego__descripcion {
+    max-width: 65ch;
+    margin: 0;
+}
+
+.ficha-videojuego__datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--espacio-medio);
+    margin: var(--espacio-grande) 0;
+}
+
+.ficha-videojuego__datos > div {
+    padding: var(--espacio-pequeno);
+    background-color: var(--color-fondo);
+    border-radius: 0.5rem;
+}
+
+.ficha-videojuego__datos dt {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.ficha-videojuego__datos dd {
+    margin: 0.25rem 0 0;
+}
+
+.ficha-videojuego__datos .ficha-videojuego__precio {
+    color: var(--color-acento);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.ficha-videojuego__boton {
+    min-height: 2.75rem;
+    padding: 0.5rem var(--espacio-medio);
+    color: var(--color-superficie);
+    background-color: var(--color-acento);
+    border: 1px solid var(--color-acento);
+    border-radius: 0.375rem;
+    font: inherit;
+}
+
+.ficha-videojuego__boton:enabled {
+    cursor: pointer;
+}
+
+.ficha-videojuego__boton:enabled:hover {
+    background-color: var(--color-acento-hover);
+}
+
+.ficha-videojuego__boton:disabled {
+    opacity: 0.55;
+}

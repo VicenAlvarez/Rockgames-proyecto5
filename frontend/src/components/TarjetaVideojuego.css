@@ -1,0 +1,178 @@
+.tarjeta-videojuego {
+    min-width: 0;
+    height: 100%;
+}
+
+.tarjeta-videojuego__enlace {
+    display: grid;
+    grid-template-rows: 7.5rem 1fr;
+    min-width: 0;
+    min-height: 15rem;
+    height: 100%;
+    color: var(--color-texto);
+    text-decoration: none;
+    border-radius: 0.75rem;
+}
+
+.tarjeta-videojuego__portada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 7.5rem;
+    padding: var(--espacio-medio);
+    overflow: hidden;
+    background-color: var(--color-cabecera);
+    border-radius: 0.75rem;
+}
+
+.tarjeta-videojuego__portada img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__logo-blanco {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.tarjeta-videojuego__portada[data-codigo="J023"] img {
+    object-fit: cover;
+    transform: translateY(6%) scale(1.25);
+}
+
+.tarjeta-videojuego__portada[data-codigo="J025"] img {
+    object-fit: cover;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J027"] img {
+    flex-shrink: 0;
+    width: 210%;
+    max-width: none;
+    height: auto;
+    max-height: 6.5rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J028"] img {
+    flex-shrink: 0;
+    width: 111%;
+    max-width: none;
+    height: auto;
+    max-height: 9rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J029"] img {
+    flex-shrink: 0;
+    width: 110%;
+    max-width: none;
+    height: auto;
+    max-height: 9rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J030"] img {
+    flex-shrink: 0;
+    width: 112%;
+    max-width: none;
+    height: auto;
+    max-height: 9rem;
+    object-fit: contain;
+    transform: translateY(11.5%);
+}
+
+.tarjeta-videojuego__portada[data-codigo="J032"] img {
+    flex-shrink: 0;
+    width: 105%;
+    max-width: none;
+    height: auto;
+    max-height: 9rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J034"] img {
+    flex-shrink: 0;
+    width: 100%;
+    height: auto;
+    max-height: 7rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J039"] img {
+    flex-shrink: 0;
+    width: 115%;
+    max-width: none;
+    height: auto;
+    max-height: 7.2rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J040"] img {
+    flex-shrink: 0;
+    width: 150%;
+    max-width: none;
+    height: auto;
+    max-height: 8rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J041"] img {
+    flex-shrink: 0;
+    width: 100%;
+    height: auto;
+    max-height: 6.8rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J042"] img,
+.tarjeta-videojuego__portada[data-codigo="J045"] img {
+    flex-shrink: 0;
+    width: 100%;
+    height: auto;
+    max-height: 9rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__portada[data-codigo="J049"] img {
+    flex-shrink: 0;
+    width: 117%;
+    max-width: none;
+    height: auto;
+    max-height: 9rem;
+    object-fit: contain;
+    transform: translateY(4.5%);
+}
+
+.tarjeta-videojuego__portada[data-codigo="J050"] img {
+    flex-shrink: 0;
+    width: 135%;
+    max-width: none;
+    height: auto;
+    max-height: 7.5rem;
+    object-fit: contain;
+}
+
+.tarjeta-videojuego__informacion {
+    min-width: 0;
+    padding: var(--espacio-pequeno) 0.125rem;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-videojuego h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+}
+
+.tarjeta-videojuego__precio {
+    margin: 0.375rem 0 0;
+    color: var(--color-acento);
+    font-weight: 700;
+}
+
+.tarjeta-videojuego__enlace:hover h2,
+.tarjeta-videojuego__enlace:focus-visible h2 {
+    text-decoration: underline;
+}

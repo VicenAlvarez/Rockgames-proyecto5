@@ -1,0 +1,162 @@
+:root {
+    --color-fondo: #f4f6fb;
+    --color-superficie: #ffffff;
+    --color-texto: #18233b;
+    --color-borde: #d8dfeb;
+    --color-control: #69768c;
+    --color-cabecera: #142039;
+    --color-texto-cabecera: #f0f4ff;
+    --color-acento: #303f88;
+    --color-acento-hover: #24316e;
+    --espacio-pequeno: 0.75rem;
+    --espacio-medio: 1rem;
+    --espacio-grande: 2rem;
+    --ancho-contenido: 72rem;
+    --fuente-principal: system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-principal);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--color-acento);
+    text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 3px;
+}
+
+.contenedor {
+    width: calc(100% - var(--espacio-grande));
+    max-width: var(--ancho-contenido);
+    margin-inline: auto;
+}
+
+.cabecera {
+    padding-block: var(--espacio-medio);
+    background-color: var(--color-cabecera);
+    color: var(--color-texto-cabecera);
+}
+
+.cabecera .contenedor,
+.cabecera nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-pequeno) var(--espacio-medio);
+}
+
+.cabecera .contenedor {
+    justify-content: space-between;
+}
+
+.cabecera strong {
+    font-size: 1.25rem;
+}
+
+.cabecera a {
+    color: inherit;
+}
+
+.cabecera nav span {
+    overflow-wrap: anywhere;
+}
+
+.cabecera button {
+    padding: 0.375rem var(--espacio-pequeno);
+    color: inherit;
+    background-color: transparent;
+    border: 1px solid currentColor;
+    border-radius: 0.375rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cabecera button:hover {
+    background-color: var(--color-texto-cabecera);
+    color: var(--color-cabecera);
+}
+
+.cabecera :focus-visible {
+    outline-color: var(--color-texto-cabecera);
+}
+
+.contenido {
+    padding-block: var(--espacio-grande);
+}
+
+.contenido h1 {
+    margin: 0 0 var(--espacio-medio);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.15;
+}
+
+.lista-videojuegos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--espacio-medio);
+    margin: var(--espacio-grande) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contenido form {
+    display: grid;
+    gap: var(--espacio-medio);
+    max-width: 28rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 0.75rem;
+}
+
+.contenido form label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.contenido form input,
+.contenido form button {
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem var(--espacio-pequeno);
+    border: 1px solid var(--color-control);
+    border-radius: 0.375rem;
+    font: inherit;
+}
+
+.contenido form input {
+    width: 100%;
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+}
+
+.contenido form button {
+    color: var(--color-superficie);
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+}
+
+.contenido form button:enabled {
+    cursor: pointer;
+}
+
+.contenido form button:enabled:hover {
+    background-color: var(--color-acento-hover);
+}
+
+.contenido form button:disabled {
+    opacity: 0.55;
+}
