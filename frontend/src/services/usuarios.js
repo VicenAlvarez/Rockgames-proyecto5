@@ -1,11 +1,19 @@
 async function enviarDatosUsuario(ruta, email, password, mensajeError) {
-    const respuesta = await fetch(`/api/usuarios/${ruta}`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
-    });
+    let respuesta;
+
+    try {
+        respuesta = await fetch(`/api/usuarios/${ruta}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email, password }),
+        });
+    } catch {
+        throw new Error(
+            "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo."
+        );
+    }
 
     if (!respuesta.ok) {
         const datos = await respuesta.json().catch(() => null);
