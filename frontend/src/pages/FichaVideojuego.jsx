@@ -124,6 +124,7 @@ function BotonFavorito({ codigo, token, setSesion }) {
     const [guardado, setGuardado] = useState(null);
     const [actualizando, setActualizando] = useState(false);
     const [error, setError] = useState("");
+    const [intento, setIntento] = useState(0);
 
     useEffect(() => {
         const controlador = new AbortController();
@@ -154,7 +155,7 @@ function BotonFavorito({ codigo, token, setSesion }) {
         consultarFavorito();
 
         return () => controlador.abort();
-    }, [codigo, token, setSesion]);
+    }, [codigo, token, setSesion, intento]);
 
     async function cambiarFavorito() {
         setActualizando(true);
@@ -193,6 +194,19 @@ function BotonFavorito({ codigo, token, setSesion }) {
                     onClick={cambiarFavorito}
                 >
                     {guardado ? "Quitar de favoritos" : "Guardar en favoritos"}
+                </button>
+            )}
+
+            {guardado === null && error && (
+                <button
+                    className="ficha-videojuego__boton"
+                    type="button"
+                    onClick={() => {
+                        setError("");
+                        setIntento((actual) => actual + 1);
+                    }}
+                >
+                    Reintentar
                 </button>
             )}
 
