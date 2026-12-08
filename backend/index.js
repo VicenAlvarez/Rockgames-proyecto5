@@ -7,7 +7,36 @@ const rutasVideojuegos = require("./routes/videojuegos");
 const app = express();
 const puerto = process.env.PORT || 3000;
 
+let conexion;
+
+const prepararAplicacion = async () => {
+    if (!process.env.JWT_SECRET?.trim()) {
+        throw new Error("Falta configurar JWT_SECRET");
+    }
+
+    if (!conexion) {
+        conexion = connectDB().catch((error) => {
+            conexion = null;
+            throw error;
+        });
+    }
+
+    await conexion;
+};
+
 app.use(express.json());
+
+app.use(async (req, res, next) => {
+    try {
+        await prepararAplicacion();
+        next();
+    } catch (error) {
+        console.error("No se pudo preparar la API:", error.message);
+        res.status(503).json({
+            mensaje: "El servicio no está disponible temporalmente.",
+        });
+    }
+});
 
 app.get("/", (req, res) => {
     res.json({ mensaje: "API de Rockgames en funcionamiento" });
@@ -32,13 +61,9 @@ const gestionarErrorArranque = async (error) => {
 
 const iniciarServidor = async () => {
     try {
-        if (!process.env.JWT_SECRET?.trim()) {
-            throw new Error("Falta configurar JWT_SECRET");
-        }
+        await prepararAplicacion();
 
-        await connectDB();
-
-             const servidor = app.listen(puerto, (error) => {
+        const servidor = app.listen(puerto, (error) => {
             if (!error) {
                 console.log(`Servidor iniciado en http://localhost:${puerto}`);
             }
@@ -50,4 +75,8 @@ const iniciarServidor = async () => {
     }
 };
 
-iniciarServidor();
+if (require.main === module) {
+    iniciarServidor();
+}
+
+module.exports = app;
