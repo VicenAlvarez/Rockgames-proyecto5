@@ -1,11 +1,13 @@
 const mongoose = require("mongoose");
 
 const connectDB = async () => {
-    if (!process.env.DB_URL) {
-        throw new Error("Falta configurar DB_URL en el archivo .env");
+    const url = process.env.DB_URL?.trim();
+
+    if (!url) {
+        throw new Error("Falta configurar la variable de entorno DB_URL");
     }
 
-    await mongoose.connect(process.env.DB_URL);
+    await mongoose.connect(url);
     console.log("Conectado con éxito a MongoDB");
 };
 
