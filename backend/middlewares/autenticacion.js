@@ -13,9 +13,20 @@ const comprobarToken = (req, res, next) => {
             algorithms: ["HS256"],
         });
 
+        if (
+            typeof datos.usuarioId !== "string" ||
+            !/^[a-fA-F0-9]{24}$/.test(datos.usuarioId)
+        ) {
+            return res.status(401).json({
+                mensaje: "El token no es válido o ha caducado",
+            });
+        }
+
         req.usuarioId = datos.usuarioId;
     } catch {
-        return res.status(401).json({ mensaje: "El token no es válido o ha caducado" });
+        return res.status(401).json({
+            mensaje: "El token no es válido o ha caducado",
+        });
     }
 
     next();
