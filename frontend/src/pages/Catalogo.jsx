@@ -67,7 +67,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                 if (!signal.aborted) {
                     setVideojuegos(datos);
                 }
-                       } catch (error) {
+            } catch (error) {
                 if (!signal.aborted) {
                     setError(error.message);
                 }
@@ -117,7 +117,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
     });
 
     return (
-        <>
+        <div className={juegos.length > 0 ? "catalogo catalogo--con-buscador" : "catalogo"}>
             <h1>Catálogo de videojuegos</h1>
 
             {juegos.length > 0 && (
@@ -297,7 +297,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                     ))}
                 </ul>
             )}
-        </>
+        </div>
     );
 }
 
