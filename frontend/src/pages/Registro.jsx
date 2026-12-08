@@ -32,7 +32,12 @@ function Registro() {
             {cuentaCreada ? (
                 <>
                     <p role="status">Cuenta creada correctamente.</p>
-                    <Link to="/">Volver al catálogo</Link>
+                    <p>
+                        <Link to="/login">Iniciar sesión</Link>
+                    </p>
+                    <p>
+                        <Link to="/">Volver al catálogo</Link>
+                    </p>
                 </>
             ) : (
                 <form onSubmit={enviarFormulario}>
