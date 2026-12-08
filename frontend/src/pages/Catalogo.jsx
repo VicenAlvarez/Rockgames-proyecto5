@@ -67,9 +67,9 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                 if (!signal.aborted) {
                     setVideojuegos(datos);
                 }
-            } catch {
+                       } catch (error) {
                 if (!signal.aborted) {
-                    setError("No se pudieron cargar los videojuegos.");
+                    setError(error.message);
                 }
             }
         }
