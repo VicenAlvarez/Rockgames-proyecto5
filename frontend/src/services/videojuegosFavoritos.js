@@ -1,13 +1,25 @@
 const rutaFavoritos = "/api/usuarios/favoritos/videojuegos";
 
 async function solicitarFavoritos(url, metodo, token, signal) {
-    const respuesta = await fetch(url, {
-        method: metodo,
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-        signal,
-    });
+    let respuesta;
+
+    try {
+        respuesta = await fetch(url, {
+            method: metodo,
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+            signal,
+        });
+    } catch (error) {
+        if (signal?.aborted) {
+            throw error;
+        }
+
+        throw new Error(
+            "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo."
+        );
+    }
 
     if (!respuesta.ok) {
         const datos = await respuesta.json().catch(() => null);
