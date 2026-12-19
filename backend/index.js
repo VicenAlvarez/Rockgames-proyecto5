@@ -45,6 +45,36 @@ app.get("/", (req, res) => {
 app.use("/api/usuarios", rutasUsuarios);
 app.use("/api/videojuegos", rutasVideojuegos);
 
+app.use((req, res) => {
+    res.status(404).json({
+        mensaje: "Ruta no encontrada",
+    });
+});
+
+app.use((error, req, res, next) => {
+    if (res.headersSent) {
+        return next(error);
+    }
+
+    if (error.type === "entity.parse.failed") {
+        return res.status(400).json({
+            mensaje: "El cuerpo de la petición debe contener un JSON válido",
+        });
+    }
+
+    if (error.type === "entity.too.large") {
+        return res.status(413).json({
+            mensaje: "La petición supera el tamaño permitido",
+        });
+    }
+
+    console.error("Error inesperado en la API:", error.message);
+
+    return res.status(500).json({
+        mensaje: "Se ha producido un error interno en el servidor",
+    });
+});
+
 const gestionarErrorArranque = async (error) => {
     console.error("No se pudo iniciar el servidor:", error.message);
     process.exitCode = 1;

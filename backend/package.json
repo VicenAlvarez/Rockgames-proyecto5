@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "API de Rockgames con catálogo de videojuegos, registro, inicio de sesión y favoritos.",
   "main": "index.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "start": "node index.js",
     "dev": "node --env-file=.env index.js",

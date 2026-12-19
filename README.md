@@ -79,7 +79,7 @@ La web consulta videojuegos y usuarios. Clientes y ventas forman parte de los da
 
 Este apartado es necesario únicamente para utilizar una base de datos propia y vacía. La base de datos del despliegue ya está preparada.
 
-Necesitas Node.js, npm y una base de datos MongoDB Atlas accesible desde el equipo que realiza la preparación.
+Necesitas Node.js 24.x, npm y una base de datos MongoDB Atlas accesible desde el equipo que realiza la preparación.
 
 ### Colecciones e índices
 
