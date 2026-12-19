@@ -33,7 +33,11 @@ function reducirFiltros(estado, accion) {
 }
 
 function normalizarTexto(texto) {
-    return texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+    return texto
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase()
+        .trim();
 }
 
 function obtenerOpciones(videojuegos, campo) {
@@ -117,29 +121,30 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
     });
 
     return (
-        <div className={juegos.length > 0 ? "catalogo catalogo--con-buscador" : "catalogo"}>
-            <h1>Catálogo de videojuegos</h1>
+        <div className="catalogo">
+            <div className="catalogo__cabecera">
+                <h1>Catálogo de videojuegos</h1>
 
-            {juegos.length > 0 && (
-                <section
-                    className="buscador-catalogo"
-                    aria-label="Búsqueda del catálogo"
-                >
+                {juegos.length > 0 && (
                     <div className="buscador-catalogo__campo">
-                        <svg
-                            className="buscador-catalogo__lupa"
-                            width="22"
-                            height="22"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
+                        <span
+                            className="buscador-catalogo__icono"
                             aria-hidden="true"
                         >
-                            <circle cx="10.5" cy="10.5" r="6.5" />
-                            <path d="m16 16 4 4" />
-                        </svg>
+                            <svg
+                                className="buscador-catalogo__lupa"
+                                width="22"
+                                height="22"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                            >
+                                <circle cx="10.5" cy="10.5" r="6.5" />
+                                <path d="m16 16 4 4" />
+                            </svg>
+                        </span>
 
                         <input
                             type="search"
@@ -154,149 +159,213 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                             }
                         />
                     </div>
+                )}
+            </div>
 
-                    <div
-                        className="buscador-catalogo__generos"
-                        role="group"
-                        aria-label="Géneros"
+            <div
+                className={
+                    juegos.length > 0
+                        ? "catalogo__cuerpo catalogo__cuerpo--con-filtros"
+                        : "catalogo__cuerpo"
+                }
+            >
+                {juegos.length > 0 && (
+                    <aside
+                        className="buscador-catalogo"
+                        aria-label="Filtros del catálogo"
                     >
-                        <button
-                            type="button"
-                            aria-pressed={filtros.genero === ""}
-                            onClick={() =>
-                                dispatch({ tipo: "cambiarGenero", valor: "" })
-                            }
-                        >
-                            Todos
-                        </button>
+                        <div className="buscador-catalogo__grupo">
+                            <h2 className="buscador-catalogo__titulo">
+                                Género
+                            </h2>
 
-                        {generosVisibles.map((genero) => (
-                            <button
-                                key={genero}
-                                className="genero-visible"
-                                type="button"
-                                aria-pressed={filtros.genero === genero}
-                                onClick={() =>
-                                    dispatch({
-                                        tipo: "cambiarGenero",
-                                        valor: genero,
-                                    })
-                                }
+                            <div
+                                className="buscador-catalogo__generos"
+                                role="group"
+                                aria-label="Géneros"
                             >
-                                {genero}
-                            </button>
-                        ))}
+                                <button
+                                    type="button"
+                                    aria-pressed={filtros.genero === ""}
+                                    onClick={() =>
+                                        dispatch({
+                                            tipo: "cambiarGenero",
+                                            valor: "",
+                                        })
+                                    }
+                                >
+                                    Todos
+                                </button>
 
-                        <details className="menu-filtro">
-                            <summary>
-                                <span className="menu-filtro__escritorio">
-                                    {filtros.genero &&
-                                    !generosVisibles.includes(filtros.genero)
-                                        ? filtros.genero
-                                        : "Más géneros"}
-                                </span>
-                                <span className="menu-filtro__movil">
-                                    {filtros.genero || "Género"}
-                                </span>
-                            </summary>
-
-                            <div className="menu-filtro__opciones">
-                                {generos.map((genero) => (
+                                {generosVisibles.map((genero) => (
                                     <button
                                         key={genero}
-                                        className={
-                                            generosVisibles.includes(genero)
-                                                ? "genero-solo-movil"
-                                                : undefined
-                                        }
+                                        className="genero-visible"
                                         type="button"
                                         aria-pressed={filtros.genero === genero}
-                                        onClick={(evento) => {
+                                        onClick={() =>
                                             dispatch({
                                                 tipo: "cambiarGenero",
                                                 valor: genero,
-                                            });
-                                            cerrarMenu(evento);
-                                        }}
+                                            })
+                                        }
                                     >
                                         {genero}
                                     </button>
                                 ))}
+
+                                <details
+                                    className={
+                                        filtros.genero &&
+                                        !generosVisibles.includes(filtros.genero)
+                                            ? "menu-filtro menu-filtro--generos menu-filtro--seleccionado"
+                                            : "menu-filtro menu-filtro--generos"
+                                    }
+                                >
+                                    <summary>
+                                        <span className="menu-filtro__escritorio">
+                                            {filtros.genero &&
+                                            !generosVisibles.includes(filtros.genero)
+                                                ? filtros.genero
+                                                : "Ver más géneros"}
+                                        </span>
+
+                                        <span className="menu-filtro__movil">
+                                            {filtros.genero || "Género"}
+                                        </span>
+                                    </summary>
+
+                                    <div className="menu-filtro__opciones">
+                                        {generos.map((genero) => (
+                                            <button
+                                                key={genero}
+                                                className={
+                                                    generosVisibles.includes(genero)
+                                                        ? "genero-solo-movil"
+                                                        : undefined
+                                                }
+                                                type="button"
+                                                aria-pressed={
+                                                    filtros.genero === genero
+                                                }
+                                                onClick={(evento) => {
+                                                    dispatch({
+                                                        tipo: "cambiarGenero",
+                                                        valor: genero,
+                                                    });
+                                                    cerrarMenu(evento);
+                                                }}
+                                            >
+                                                {genero}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </details>
                             </div>
-                        </details>
-                    </div>
+                        </div>
 
-                    <div className="buscador-catalogo__controles">
-                        <details
-                            className="menu-filtro"
-                            aria-label="Filtro de plataforma"
-                        >
-                            <summary>
-                                {filtros.plataforma || "Plataforma"}
-                            </summary>
+                        <div className="buscador-catalogo__grupo buscador-catalogo__grupo--plataforma">
+                            <h2 className="buscador-catalogo__titulo">
+                                Plataforma
+                            </h2>
 
-                            <div className="menu-filtro__opciones">
-                                {["", ...plataformas].map((plataforma) => (
+                            <div className="buscador-catalogo__controles">
+                                <details
+                                    className={
+                                        filtros.plataforma
+                                            ? "menu-filtro menu-filtro--plataforma menu-filtro--seleccionado"
+                                            : "menu-filtro menu-filtro--plataforma"
+                                    }
+                                    aria-label="Filtro de plataforma"
+                                >
+                                    <summary>
+                                        <span className="menu-filtro__escritorio">
+                                            {filtros.plataforma ||
+                                                "Todas las plataformas"}
+                                        </span>
+
+                                        <span className="menu-filtro__movil">
+                                            {filtros.plataforma || "Plataforma"}
+                                        </span>
+                                    </summary>
+
+                                    <div className="menu-filtro__opciones">
+                                        {["", ...plataformas].map((plataforma) => (
+                                            <button
+                                                key={plataforma}
+                                                type="button"
+                                                aria-pressed={
+                                                    filtros.plataforma === plataforma
+                                                }
+                                                onClick={(evento) => {
+                                                    dispatch({
+                                                        tipo: "cambiarPlataforma",
+                                                        valor: plataforma,
+                                                    });
+                                                    cerrarMenu(evento);
+                                                }}
+                                            >
+                                                {plataforma ||
+                                                    "Todas las plataformas"}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </details>
+
+                                {hayFiltros && (
                                     <button
-                                        key={plataforma}
+                                        className="buscador-catalogo__reiniciar"
                                         type="button"
-                                        aria-pressed={
-                                            filtros.plataforma === plataforma
+                                        onClick={() =>
+                                            dispatch({ tipo: "limpiar" })
                                         }
-                                        onClick={(evento) => {
-                                            dispatch({
-                                                tipo: "cambiarPlataforma",
-                                                valor: plataforma,
-                                            });
-                                            cerrarMenu(evento);
-                                        }}
                                     >
-                                        {plataforma || "Todas las plataformas"}
+                                        Limpiar filtros
                                     </button>
-                                ))}
+                                )}
                             </div>
-                        </details>
+                        </div>
+                    </aside>
+                )}
 
-                        {hayFiltros && (
-                            <button
-                                className="buscador-catalogo__reiniciar"
-                                type="button"
-                                onClick={() => dispatch({ tipo: "limpiar" })}
-                            >
-                                Limpiar filtros
-                            </button>
-                        )}
-                    </div>
+                <div className="catalogo__resultados">
+                    {juegos.length > 0 && (
+                        <p
+                            className="buscador-catalogo__resultados"
+                            role="status"
+                        >
+                            {videojuegosFiltrados.length === 1
+                                ? "1 videojuego"
+                                : `${videojuegosFiltrados.length} videojuegos`}
+                        </p>
+                    )}
 
-                    <p className="buscador-catalogo__resultados" role="status">
-                        {videojuegosFiltrados.length === 1
-                            ? "1 videojuego"
-                            : `${videojuegosFiltrados.length} videojuegos`}
-                    </p>
-                </section>
-            )}
+                    {error && <p role="alert">{error}</p>}
 
-            {error && <p role="alert">{error}</p>}
-            {!videojuegos && !error && (
-                <p role="status">Cargando videojuegos…</p>
-            )}
+                    {!videojuegos && !error && (
+                        <p role="status">Cargando videojuegos…</p>
+                    )}
 
-            {videojuegos && videojuegosFiltrados.length === 0 && (
-                <p>No hay videojuegos que coincidan con tu búsqueda.</p>
-            )}
+                    {videojuegos && videojuegosFiltrados.length === 0 && (
+                        <p>
+                            No hay videojuegos que coincidan con tu búsqueda.
+                        </p>
+                    )}
 
-            {videojuegosFiltrados.length > 0 && (
-                <ul
-                    className="lista-videojuegos"
-                    onClickCapture={guardarPosicion}
-                >
-                    {videojuegosFiltrados.map((videojuego) => (
-                        <li key={videojuego.codigoVideojuego}>
-                            <TarjetaVideojuego videojuego={videojuego} />
-                        </li>
-                    ))}
-                </ul>
-            )}
+                    {videojuegosFiltrados.length > 0 && (
+                        <ul
+                            className="lista-videojuegos"
+                            onClickCapture={guardarPosicion}
+                        >
+                            {videojuegosFiltrados.map((videojuego) => (
+                                <li key={videojuego.codigoVideojuego}>
+                                    <TarjetaVideojuego videojuego={videojuego} />
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            </div>
         </div>
     );
 }

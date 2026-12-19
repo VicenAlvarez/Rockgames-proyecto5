@@ -131,6 +131,7 @@
     text-align: start;
 }
 
+.buscador-catalogo__titulo,
 .menu-filtro__movil,
 .menu-filtro__opciones .genero-solo-movil {
     display: none;
@@ -155,20 +156,236 @@
 }
 
 @media (min-width: 60rem) {
-    .catalogo--con-buscador {
-        position: relative;
+    .catalogo__cabecera {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        align-items: center;
+        gap: var(--espacio-grande);
+        margin-block-end: 2.5rem;
     }
 
-    .catalogo--con-buscador > h1 {
-        display: flex;
-        align-items: center;
-        max-width: calc(50% - var(--espacio-medio));
-        min-height: calc(2.5rem + 2px);
+    .catalogo .catalogo__cabecera h1 {
+        margin: 0;
+        font-size: clamp(2rem, 3.2vw, 3rem);
+        letter-spacing: -0.035em;
     }
 
     .buscador-catalogo__campo {
-        position: absolute;
-        inset-block-start: 0;
-        inset-inline-end: 0;
+        gap: 0;
+        width: 100%;
+        min-height: 2.5rem;
+        padding: 0;
+        background: var(--color-buscador);
+        border-color: var(--color-acento);
+        border-radius: 1rem;
+        box-shadow: 0 0.1875rem 0 var(--color-acento);
+    }
+
+    .buscador-catalogo__icono {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 4rem;
+        min-height: 1.5rem;
+        border-inline-end: 1px solid var(--color-acento);
+    }
+
+    .buscador-catalogo__lupa {
+        width: 1.25rem;
+        height: 1.25rem;
+        color: var(--color-texto);
+    }
+
+    .buscador-catalogo__campo input {
+        align-self: stretch;
+        min-height: 2.25rem;
+        padding-inline: var(--espacio-medio);
+        font-size: 1.125rem;
+    }
+
+    .buscador-catalogo__campo input::placeholder {
+        color: var(--color-texto);
+        opacity: 0.8;
+    }
+
+    .catalogo__cuerpo--con-filtros {
+        display: grid;
+        grid-template-columns: 18rem minmax(0, 1fr);
+        align-items: start;
+        gap: var(--espacio-grande);
+    }
+
+    .buscador-catalogo {
+        gap: 1.5rem;
+        margin-block-start: 0;
+        padding: 1.125rem;
+        background: var(--color-superficie);
+        border: 1px solid var(--color-borde);
+        border-radius: 0.875rem;
+    }
+
+    .buscador-catalogo__titulo {
+        display: block;
+        margin: 0 0 var(--espacio-pequeno);
+        font-size: 1.5rem;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+    }
+
+    .buscador-catalogo__generos {
+        display: grid;
+        gap: 0.125rem;
+    }
+
+    .buscador-catalogo button,
+    .buscador-catalogo .menu-filtro summary {
+        min-height: 2.75rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 1.125rem;
+        line-height: 1.4;
+    }
+
+    .buscador-catalogo__generos > button,
+    .menu-filtro--generos summary,
+    .menu-filtro--generos .menu-filtro__opciones button {
+        width: 100%;
+        text-align: start;
+        background: transparent;
+        border: 0;
+        border-inline-start: 0.25rem solid transparent;
+        border-radius: 0.375rem;
+    }
+
+    .buscador-catalogo__generos > button:hover,
+    .menu-filtro--generos summary:hover,
+    .menu-filtro--generos .menu-filtro__opciones button:hover {
+        color: var(--color-texto);
+        background: var(--color-seleccion-hover);
+        border-color: transparent;
+    }
+
+    .buscador-catalogo button[aria-pressed="true"],
+    .buscador-catalogo .menu-filtro--seleccionado summary {
+        color: var(--color-texto);
+        background: var(--color-seleccion);
+        border-inline-start-color: var(--color-acento);
+        font-weight: 700;
+    }
+
+    .buscador-catalogo .menu-filtro--seleccionado summary {
+        border-inline-start-width: 0.25rem;
+    }
+
+    .menu-filtro--generos summary {
+        margin-block-start: 0.5rem;
+    }
+
+    .menu-filtro summary::after {
+        margin-inline-start: auto;
+    }
+
+    .menu-filtro--generos .menu-filtro__opciones {
+        position: static;
+        min-width: 0;
+        max-height: 20rem;
+        margin-block-start: 0.5rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .buscador-catalogo__grupo--plataforma {
+        padding-block-start: 1.25rem;
+        border-block-start: 1px solid var(--color-borde);
+    }
+
+    .buscador-catalogo__controles {
+        display: grid;
+        justify-content: stretch;
+        gap: var(--espacio-medio);
+    }
+
+    .menu-filtro--plataforma summary {
+        justify-content: space-between;
+        border-radius: 0.5rem;
+    }
+
+    .menu-filtro--plataforma .menu-filtro__opciones {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .menu-filtro--plataforma .menu-filtro__opciones button {
+        border-inline-start: 0.25rem solid transparent;
+    }
+
+    .buscador-catalogo .buscador-catalogo__reiniciar {
+        width: 100%;
+        border: 0;
+        border-radius: 0.375rem;
+    }
+
+    .catalogo__resultados {
+        min-width: 0;
+    }
+
+    .catalogo__resultados > .buscador-catalogo__resultados {
+        margin: 0 0 1.5rem;
+        font-size: 1.25rem;
+    }
+
+    .catalogo .lista-videojuegos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem 1.5rem;
+        margin: 0;
+    }
+
+    .catalogo .tarjeta-videojuego__enlace {
+        grid-template-rows: 8.5rem 1fr;
+        min-height: 0;
+        padding: 0.4375rem;
+        background: var(--color-superficie);
+        border: 1px solid var(--color-borde);
+        border-radius: 0.875rem;
+    }
+
+    .catalogo .tarjeta-videojuego__portada {
+        height: 8.5rem;
+        border-radius: 0.625rem;
+    }
+
+    .catalogo .tarjeta-videojuego__informacion {
+        padding: 0.5rem 0.5rem 0.375rem;
+    }
+
+    .catalogo .tarjeta-videojuego h2 {
+        font-size: 1.25rem;
+    }
+
+    .catalogo .tarjeta-videojuego__precio {
+        margin-block-start: 0.125rem;
+        font-size: 1.125rem;
+        font-weight: 500;
+    }
+}
+
+@media (min-width: 60rem) and (max-width: 75rem) {
+    .catalogo__cuerpo--con-filtros {
+        grid-template-columns: 15rem minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .catalogo .lista-videojuegos {
+        column-gap: var(--espacio-medio);
+    }
+
+    .catalogo .tarjeta-videojuego h2 {
+        font-size: 1rem;
+    }
+
+    .buscador-catalogo__campo input {
+        font-size: 1rem;
     }
 }

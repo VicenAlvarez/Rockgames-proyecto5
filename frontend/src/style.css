@@ -8,6 +8,9 @@
     --color-texto-cabecera: #f0f4ff;
     --color-acento: #303f88;
     --color-acento-hover: #24316e;
+    --color-buscador: #fbfdff;
+    --color-seleccion: #dedef8;
+    --color-seleccion-hover: #eef0fb;
     --espacio-pequeno: 0.75rem;
     --espacio-medio: 1rem;
     --espacio-grande: 2rem;
@@ -159,4 +162,47 @@ a {
 
 .contenido form button:disabled {
     opacity: 0.55;
+}
+
+@media (min-width: 60rem) {
+    :root {
+        --ancho-contenido: 90rem;
+    }
+
+    .contenedor {
+        width: calc(100% - 6rem);
+    }
+
+    .cabecera {
+        padding-block: 0.75rem;
+    }
+
+    .cabecera strong {
+        font-size: 2rem;
+        line-height: 1.25;
+        letter-spacing: -0.025em;
+    }
+
+    .cabecera nav {
+        gap: var(--espacio-grande);
+        font-size: 1.125rem;
+    }
+
+    .cabecera nav a {
+        text-decoration: none;
+    }
+
+    .cabecera nav a:hover {
+        text-decoration: underline;
+    }
+
+    .contenido {
+        padding-block: 2.5rem;
+    }
+}
+
+@media (min-width: 60rem) and (max-width: 75rem) {
+    .contenedor {
+        width: calc(100% - 3rem);
+    }
 }
