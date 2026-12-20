@@ -10,6 +10,7 @@ import Registro from "./pages/Registro.jsx";
 function App() {
     const [sesion, setSesion] = useState(null);
     const [mensajeAcceso, setMensajeAcceso] = useState("");
+    const [reinicioCatalogo, setReinicioCatalogo] = useState(0);
     const [estadoCatalogo, setEstadoCatalogo] = useState({
         filtros: {
             busqueda: "",
@@ -27,8 +28,22 @@ function App() {
         );
     }
 
+    function volverAlInicio() {
+        setEstadoCatalogo({
+            filtros: {
+                busqueda: "",
+                genero: "",
+                plataforma: "",
+            },
+            posicion: 0,
+        });
+        setMensajeAcceso("");
+        setReinicioCatalogo((actual) => actual + 1);
+    }
+
     const catalogo = (
         <Catalogo
+            key={reinicioCatalogo}
             estadoCatalogo={estadoCatalogo}
             setEstadoCatalogo={setEstadoCatalogo}
         />
@@ -46,7 +61,9 @@ function App() {
                 >
                     <div className="contenedor">
                         <strong>
-                            <Link to="/">Rockgames</Link>
+                            <Link to="/" onClick={volverAlInicio}>
+                                Rockgames
+                            </Link>
                         </strong>
 
                         <nav aria-label="Navegación principal">
