@@ -107,6 +107,7 @@
 .buscador-catalogo__resultados {
     margin: 0;
     font-size: 0.875rem;
+    font-weight: 400;
 }
 
 .menu-filtro {
@@ -259,8 +260,6 @@
 
     .catalogo__resultados > .buscador-catalogo__resultados {
         margin: 0 0 var(--espacio-medio);
-        font-size: 1.125rem;
-        font-weight: 700;
     }
 
     .catalogo .lista-videojuegos {
@@ -440,7 +439,6 @@
 
     .catalogo__resultados > .buscador-catalogo__resultados {
         margin: 0 0 1.5rem;
-        font-size: 1.25rem;
     }
 
     .catalogo .lista-videojuegos {
