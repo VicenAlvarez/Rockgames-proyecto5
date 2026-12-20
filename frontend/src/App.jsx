@@ -9,6 +9,7 @@ import Registro from "./pages/Registro.jsx";
 
 function App() {
     const [sesion, setSesion] = useState(null);
+    const [mensajeAcceso, setMensajeAcceso] = useState("");
     const [estadoCatalogo, setEstadoCatalogo] = useState({
         filtros: {
             busqueda: "",
@@ -17,6 +18,21 @@ function App() {
         },
         posicion: 0,
     });
+
+    function completarAcceso(esRegistro) {
+        setMensajeAcceso(
+            esRegistro
+                ? "Cuenta creada correctamente. Ya puedes iniciar sesión."
+                : ""
+        );
+    }
+
+    const catalogo = (
+        <Catalogo
+            estadoCatalogo={estadoCatalogo}
+            setEstadoCatalogo={setEstadoCatalogo}
+        />
+    );
 
     return (
         <SesionContext.Provider value={{ sesion, setSesion }}>
@@ -61,22 +77,38 @@ function App() {
                 </header>
 
                 <main className="contenedor contenido">
+                    {mensajeAcceso && (
+                        <p role="status">{mensajeAcceso}</p>
+                    )}
+
                     <Routes>
-                        <Route
-                            path="/"
-                            element={
-                                <Catalogo
-                                    estadoCatalogo={estadoCatalogo}
-                                    setEstadoCatalogo={setEstadoCatalogo}
-                                />
-                            }
-                        />
+                        <Route path="/" element={catalogo} />
+
                         <Route
                             path="/videojuegos/:codigoVideojuego"
                             element={<FichaVideojuego />}
                         />
-                        <Route path="/registro" element={<Registro />} />
-                        <Route path="/login" element={<Login />} />
+
+                        <Route
+                            path="/registro"
+                            element={
+                                <>
+                                    {catalogo}
+                                    <Registro alCompletar={completarAcceso} />
+                                </>
+                            }
+                        />
+
+                        <Route
+                            path="/login"
+                            element={
+                                <>
+                                    {catalogo}
+                                    <Login alCompletar={completarAcceso} />
+                                </>
+                            }
+                        />
+
                         <Route
                             path="/favoritos"
                             element={
@@ -85,6 +117,7 @@ function App() {
                                     : <Navigate to="/login" replace />
                             }
                         />
+
                         <Route
                             path="*"
                             element={
