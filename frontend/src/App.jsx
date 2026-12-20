@@ -21,7 +21,13 @@ function App() {
     return (
         <SesionContext.Provider value={{ sesion, setSesion }}>
             <BrowserRouter>
-                <header className="cabecera">
+                <header
+                    className={
+                        sesion
+                            ? "cabecera cabecera--con-sesion"
+                            : "cabecera"
+                    }
+                >
                     <div className="contenedor">
                         <strong>
                             <Link to="/">Rockgames</Link>
@@ -30,7 +36,12 @@ function App() {
                         <nav aria-label="Navegación principal">
                             {sesion ? (
                                 <>
-                                    <Link to="/favoritos">Mis favoritos</Link>{" "}
+                                    <Link
+                                        className="cabecera__favoritos"
+                                        to="/favoritos"
+                                    >
+                                        Mis favoritos
+                                    </Link>{" "}
                                     <span>{sesion.email}</span>{" "}
                                     <button
                                         type="button"

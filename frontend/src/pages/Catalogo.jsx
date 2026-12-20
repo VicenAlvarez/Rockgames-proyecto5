@@ -174,7 +174,77 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                         className="buscador-catalogo"
                         aria-label="Filtros del catálogo"
                     >
-                        <div className="buscador-catalogo__grupo">
+                        <div className="buscador-catalogo__movil">
+                            <div
+                                className="buscador-catalogo__fila"
+                                role="group"
+                                aria-label="Géneros"
+                            >
+                                {[
+                                    "",
+                                    ...generosVisibles,
+                                    ...generos.filter(
+                                        (genero) =>
+                                            !generosVisibles.includes(genero)
+                                    ),
+                                ].map((genero) => (
+                                    <button
+                                        key={genero}
+                                        type="button"
+                                        aria-pressed={filtros.genero === genero}
+                                        onClick={() =>
+                                            dispatch({
+                                                tipo: "cambiarGenero",
+                                                valor: genero,
+                                            })
+                                        }
+                                    >
+                                        {genero || "Ver todo"}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <div
+                                className="buscador-catalogo__fila"
+                                role="group"
+                                aria-label="Plataformas"
+                            >
+                                {["", ...plataformas].map((plataforma) => (
+                                    <button
+                                        key={plataforma}
+                                        type="button"
+                                        aria-pressed={
+                                            filtros.plataforma === plataforma
+                                        }
+                                        onClick={() =>
+                                            dispatch({
+                                                tipo: "cambiarPlataforma",
+                                                valor:
+                                                    filtros.plataforma === plataforma
+                                                        ? ""
+                                                        : plataforma,
+                                            })
+                                        }
+                                    >
+                                        {plataforma || "Todas"}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {hayFiltros && (
+                                <button
+                                    className="buscador-catalogo__reiniciar"
+                                    type="button"
+                                    onClick={() =>
+                                        dispatch({ tipo: "limpiar" })
+                                    }
+                                >
+                                    Limpiar filtros
+                                </button>
+                            )}
+                        </div>
+
+                        <div className="buscador-catalogo__grupo buscador-catalogo__grupo--escritorio">
                             <h2 className="buscador-catalogo__titulo">
                                 Género
                             </h2>
@@ -264,7 +334,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                             </div>
                         </div>
 
-                        <div className="buscador-catalogo__grupo buscador-catalogo__grupo--plataforma">
+                        <div className="buscador-catalogo__grupo buscador-catalogo__grupo--plataforma buscador-catalogo__grupo--escritorio">
                             <h2 className="buscador-catalogo__titulo">
                                 Plataforma
                             </h2>
