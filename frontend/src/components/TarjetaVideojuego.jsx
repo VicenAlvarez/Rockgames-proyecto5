@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { imagenesVideojuegos } from "../data/imagenesVideojuegos.js";
+import BotonCarrito from "./BotonCarrito.jsx";
 import "./TarjetaVideojuego.css";
 
 const formatoPrecio = new Intl.NumberFormat("es-ES", {
@@ -15,7 +16,10 @@ function TarjetaVideojuego({ videojuego }) {
 
     return (
         <article className="tarjeta-videojuego">
-            <Link className="tarjeta-videojuego__enlace" to={`/videojuegos/${codigo}`}>
+            <Link
+                className="tarjeta-videojuego__enlace"
+                to={`/videojuegos/${codigo}`}
+            >
                 <div
                     className="tarjeta-videojuego__portada"
                     data-codigo={videojuego.codigoVideojuego}
@@ -23,7 +27,11 @@ function TarjetaVideojuego({ videojuego }) {
                 >
                     {imagenes?.logo && !logoNoDisponible && (
                         <img
-                            className={imagenes.logoBlanco ? "tarjeta-videojuego__logo-blanco" : undefined}
+                            className={
+                                imagenes.logoBlanco
+                                    ? "tarjeta-videojuego__logo-blanco"
+                                    : undefined
+                            }
                             src={imagenes.logo}
                             alt=""
                             loading="lazy"
@@ -34,11 +42,16 @@ function TarjetaVideojuego({ videojuego }) {
 
                 <div className="tarjeta-videojuego__informacion">
                     <h2>{videojuego.titulo}</h2>
-                    <p className="tarjeta-videojuego__precio">
-                        {formatoPrecio.format(videojuego.precio)}
-                    </p>
                 </div>
             </Link>
+
+            <div className="tarjeta-videojuego__acciones">
+                <p className="tarjeta-videojuego__precio">
+                    {formatoPrecio.format(videojuego.precio)}
+                </p>
+
+                <BotonCarrito videojuego={videojuego} />
+            </div>
         </article>
     );
 }

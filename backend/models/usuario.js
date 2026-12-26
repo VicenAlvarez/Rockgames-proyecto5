@@ -19,6 +19,12 @@ const usuarioSchema = new mongoose.Schema({
             ref: "Videojuego",
         },
     ],
+    videojuegosCarrito: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Videojuego",
+        },
+    ],
 });
 
 module.exports = mongoose.model("Usuario", usuarioSchema, "usuarios");

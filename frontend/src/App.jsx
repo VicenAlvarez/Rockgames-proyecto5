@@ -1,11 +1,16 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router";
 import { SesionContext } from "./context/SesionContext.js";
+import { CarritoContext } from "./context/CarritoContext.js";
+import ProveedorCarrito from "./context/ProveedorCarrito.jsx";
+import Cabecera from "./components/Cabecera.jsx";
 import Catalogo from "./pages/Catalogo.jsx";
 import Favoritos from "./pages/Favoritos.jsx";
 import FichaVideojuego from "./pages/FichaVideojuego.jsx";
+import Carrito from "./pages/Carrito.jsx";
 import Login from "./pages/Login.jsx";
 import Registro from "./pages/Registro.jsx";
+import "./components/BotonCarrito.css";
 
 function App() {
     const [sesion, setSesion] = useState(null);
@@ -52,86 +57,15 @@ function App() {
     return (
         <SesionContext.Provider value={{ sesion, setSesion }}>
             <BrowserRouter>
-                <header
-                    className={
-                        sesion
-                            ? "cabecera cabecera--con-sesion"
-                            : "cabecera"
-                    }
-                >
-                    <div className="contenedor">
-                        <strong>
-                            <Link to="/" onClick={volverAlInicio}>
-                                Rockgames
-                            </Link>
-                        </strong>
-
-                        <nav aria-label="Navegación principal">
-                            {sesion ? (
-                                <>
-                                    <Link
-                                        className="cabecera__favoritos"
-                                        to="/favoritos"
-                                    >
-                                        Mis favoritos
-                                    </Link>{" "}
-                                    <span>{sesion.email}</span>{" "}
-                                    <button
-                                        type="button"
-                                        onClick={() => setSesion(null)}
-                                    >
-                                        Cerrar sesión
-                                    </button>
-                                </>
-                            ) : (
-                                <>
-                                    <Link to="/registro">Crear cuenta</Link>{" "}
-                                    <Link to="/login">Iniciar sesión</Link>
-                                </>
-                            )}
-                        </nav>
-                    </div>
-                </header>
-
-                <main className="contenedor contenido">
-                    {mensajeAcceso && (
-                        <p role="status">{mensajeAcceso}</p>
-                    )}
-
+                <ProveedorCarrito key={sesion?.token || "sin-sesion"}>
                     <Routes>
-                        <Route path="/" element={catalogo} />
-
                         <Route
-                            path="/videojuegos/:codigoVideojuego"
-                            element={<FichaVideojuego />}
-                        />
-
-                        <Route
-                            path="/registro"
+                            path="/carrito"
                             element={
-                                <>
-                                    {catalogo}
-                                    <Registro alCompletar={completarAcceso} />
-                                </>
-                            }
-                        />
-
-                        <Route
-                            path="/login"
-                            element={
-                                <>
-                                    {catalogo}
-                                    <Login alCompletar={completarAcceso} />
-                                </>
-                            }
-                        />
-
-                        <Route
-                            path="/favoritos"
-                            element={
-                                sesion
-                                    ? <Favoritos />
-                                    : <Navigate to="/login" replace />
+                                <Cabecera
+                                    alVolverAlInicio={volverAlInicio}
+                                    ocultarCarrito
+                                />
                             }
                         />
 
@@ -139,15 +73,113 @@ function App() {
                             path="*"
                             element={
                                 <>
-                                    <h1>Página no encontrada</h1>
-                                    <Link to="/">Volver al catálogo</Link>
+                                    <Cabecera
+                                        alVolverAlInicio={volverAlInicio}
+                                    />
+                                    <AvisoCarrito />
                                 </>
                             }
                         />
                     </Routes>
-                </main>
+
+                    <main className="contenedor contenido">
+                        {mensajeAcceso && (
+                            <p role="status">{mensajeAcceso}</p>
+                        )}
+
+                        <Routes>
+                            <Route path="/" element={catalogo} />
+
+                            <Route
+                                path="/videojuegos/:codigoVideojuego"
+                                element={<FichaVideojuego />}
+                            />
+
+                            <Route
+                                path="/registro"
+                                element={
+                                    <>
+                                        {catalogo}
+                                        <Registro
+                                            alCompletar={completarAcceso}
+                                        />
+                                    </>
+                                }
+                            />
+
+                            <Route
+                                path="/login"
+                                element={
+                                    <>
+                                        {catalogo}
+                                        <Login
+                                            alCompletar={completarAcceso}
+                                        />
+                                    </>
+                                }
+                            />
+
+                            <Route
+                                path="/favoritos"
+                                element={
+                                    sesion
+                                        ? <Favoritos />
+                                        : <Navigate to="/login" replace />
+                                }
+                            />
+
+                            <Route
+                                path="/carrito"
+                                element={
+                                    sesion
+                                        ? <Carrito />
+                                        : <Navigate to="/login" replace />
+                                }
+                            />
+
+                            <Route
+                                path="*"
+                                element={
+                                    <>
+                                        <h1>Página no encontrada</h1>
+                                        <Link to="/">
+                                            Volver al catálogo
+                                        </Link>
+                                    </>
+                                }
+                            />
+                        </Routes>
+                    </main>
+                </ProveedorCarrito>
             </BrowserRouter>
         </SesionContext.Provider>
+    );
+}
+
+function AvisoCarrito() {
+    const {
+        errorCarrito,
+        actualizandoCarrito,
+        reintentarCarrito,
+    } = useContext(CarritoContext);
+
+    if (!errorCarrito) {
+        return null;
+    }
+
+    return (
+        <div className="contenedor" role="alert">
+            <p>{errorCarrito}</p>
+
+            <button
+                className="boton-carrito"
+                type="button"
+                disabled={actualizandoCarrito}
+                onClick={reintentarCarrito}
+            >
+                Reintentar
+            </button>
+        </div>
     );
 }
 

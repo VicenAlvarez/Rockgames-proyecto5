@@ -49,6 +49,18 @@
     font-weight: 700;
 }
 
+.ficha-videojuego__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-pequeno);
+}
+
+.ficha-videojuego__acciones > p {
+    flex-basis: 100%;
+    margin: 0;
+}
+
 .ficha-videojuego__boton {
     min-height: 2.75rem;
     padding: 0.5rem var(--espacio-medio);

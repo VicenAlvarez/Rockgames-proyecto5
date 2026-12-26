@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+import BotonCarrito from "../components/BotonCarrito.jsx";
 import { SesionContext } from "../context/SesionContext.js";
 import { imagenesVideojuegos } from "../data/imagenesVideojuegos.js";
 import { obtenerVideojuego } from "../services/videojuegos.js";
@@ -56,7 +57,10 @@ function DetalleVideojuego({ codigo }) {
             <Link to="/">Volver al catálogo</Link>
 
             {error && <p role="alert">{error}</p>}
-            {!videojuego && !error && <p role="status">Cargando videojuego…</p>}
+
+            {!videojuego && !error && (
+                <p role="status">Cargando videojuego…</p>
+            )}
 
             {videojuego && (
                 <article className="ficha-videojuego">
@@ -100,20 +104,24 @@ function DetalleVideojuego({ codigo }) {
                         </div>
                     </dl>
 
-                    {sesion ? (
-                        <BotonFavorito
-                            key={sesion.token}
-                            codigo={videojuego.codigoVideojuego}
-                            token={sesion.token}
-                            setSesion={setSesion}
-                        />
-                    ) : (
-                        <p>
-                            <Link to="/login">
-                                Iniciar sesión para guardar en favoritos
-                            </Link>
-                        </p>
-                    )}
+                    <div className="ficha-videojuego__acciones">
+                        <BotonCarrito videojuego={videojuego} />
+
+                        {sesion ? (
+                            <BotonFavorito
+                                key={sesion.token}
+                                codigo={videojuego.codigoVideojuego}
+                                token={sesion.token}
+                                setSesion={setSesion}
+                            />
+                        ) : (
+                            <p>
+                                <Link to="/login">
+                                    Iniciar sesión para guardar en favoritos
+                                </Link>
+                            </p>
+                        )}
+                    </div>
                 </article>
             )}
         </>
@@ -132,11 +140,16 @@ function BotonFavorito({ codigo, token, setSesion }) {
 
         async function consultarFavorito() {
             try {
-                const favoritos = await obtenerVideojuegosFavoritos(token, signal);
+                const favoritos = await obtenerVideojuegosFavoritos(
+                    token,
+                    signal
+                );
 
                 if (!signal.aborted) {
                     setGuardado(
-                        favoritos.some((juego) => juego.codigoVideojuego === codigo)
+                        favoritos.some(
+                            (juego) => juego.codigoVideojuego === codigo
+                        )
                     );
                 }
             } catch (error) {
@@ -145,7 +158,9 @@ function BotonFavorito({ codigo, token, setSesion }) {
                 }
 
                 if (error.status === 401) {
-                    setSesion((actual) => actual?.token === token ? null : actual);
+                    setSesion((actual) =>
+                        actual?.token === token ? null : actual
+                    );
                 } else {
                     setError(error.message);
                 }
@@ -171,7 +186,9 @@ function BotonFavorito({ codigo, token, setSesion }) {
             setGuardado(!guardado);
         } catch (error) {
             if (error.status === 401) {
-                setSesion((actual) => actual?.token === token ? null : actual);
+                setSesion((actual) =>
+                    actual?.token === token ? null : actual
+                );
             } else {
                 setError(error.message);
             }
@@ -210,7 +227,10 @@ function BotonFavorito({ codigo, token, setSesion }) {
                 </button>
             )}
 
-            {actualizando && <p role="status">Actualizando favoritos…</p>}
+            {actualizando && (
+                <p role="status">Actualizando favoritos…</p>
+            )}
+
             {error && <p role="alert">{error}</p>}
         </>
     );
