@@ -4,6 +4,7 @@ import { SesionContext } from "./context/SesionContext.js";
 import { CarritoContext } from "./context/CarritoContext.js";
 import ProveedorCarrito from "./context/ProveedorCarrito.jsx";
 import Cabecera from "./components/Cabecera.jsx";
+import PiePagina from "./components/PiePagina.jsx";
 import Catalogo from "./pages/Catalogo.jsx";
 import Favoritos from "./pages/Favoritos.jsx";
 import FichaVideojuego from "./pages/FichaVideojuego.jsx";
@@ -58,82 +59,15 @@ function App() {
         <SesionContext.Provider value={{ sesion, setSesion }}>
             <BrowserRouter>
                 <ProveedorCarrito key={sesion?.token || "sin-sesion"}>
-                    <Routes>
-                        <Route
-                            path="/carrito"
-                            element={
-                                <Cabecera
-                                    alVolverAlInicio={volverAlInicio}
-                                    ocultarCarrito
-                                />
-                            }
-                        />
-
-                        <Route
-                            path="*"
-                            element={
-                                <>
-                                    <Cabecera
-                                        alVolverAlInicio={volverAlInicio}
-                                    />
-                                    <AvisoCarrito />
-                                </>
-                            }
-                        />
-                    </Routes>
-
-                    <main className="contenedor contenido">
-                        {mensajeAcceso && (
-                            <p role="status">{mensajeAcceso}</p>
-                        )}
-
+                    <div className="aplicacion">
                         <Routes>
-                            <Route path="/" element={catalogo} />
-
-                            <Route
-                                path="/videojuegos/:codigoVideojuego"
-                                element={<FichaVideojuego />}
-                            />
-
-                            <Route
-                                path="/registro"
-                                element={
-                                    <>
-                                        {catalogo}
-                                        <Registro
-                                            alCompletar={completarAcceso}
-                                        />
-                                    </>
-                                }
-                            />
-
-                            <Route
-                                path="/login"
-                                element={
-                                    <>
-                                        {catalogo}
-                                        <Login
-                                            alCompletar={completarAcceso}
-                                        />
-                                    </>
-                                }
-                            />
-
-                            <Route
-                                path="/favoritos"
-                                element={
-                                    sesion
-                                        ? <Favoritos />
-                                        : <Navigate to="/login" replace />
-                                }
-                            />
-
                             <Route
                                 path="/carrito"
                                 element={
-                                    sesion
-                                        ? <Carrito />
-                                        : <Navigate to="/login" replace />
+                                    <Cabecera
+                                        alVolverAlInicio={volverAlInicio}
+                                        ocultarCarrito
+                                    />
                                 }
                             />
 
@@ -141,15 +75,86 @@ function App() {
                                 path="*"
                                 element={
                                     <>
-                                        <h1>Página no encontrada</h1>
-                                        <Link to="/">
-                                            Volver al catálogo
-                                        </Link>
+                                        <Cabecera
+                                            alVolverAlInicio={volverAlInicio}
+                                        />
+                                        <AvisoCarrito />
                                     </>
                                 }
                             />
                         </Routes>
-                    </main>
+
+                        <main className="contenedor contenido">
+                            {mensajeAcceso && (
+                                <p role="status">{mensajeAcceso}</p>
+                            )}
+
+                            <Routes>
+                                <Route path="/" element={catalogo} />
+
+                                <Route
+                                    path="/videojuegos/:codigoVideojuego"
+                                    element={<FichaVideojuego />}
+                                />
+
+                                <Route
+                                    path="/registro"
+                                    element={
+                                        <>
+                                            {catalogo}
+                                            <Registro
+                                                alCompletar={completarAcceso}
+                                            />
+                                        </>
+                                    }
+                                />
+
+                                <Route
+                                    path="/login"
+                                    element={
+                                        <>
+                                            {catalogo}
+                                            <Login
+                                                alCompletar={completarAcceso}
+                                            />
+                                        </>
+                                    }
+                                />
+
+                                <Route
+                                    path="/favoritos"
+                                    element={
+                                        sesion
+                                            ? <Favoritos />
+                                            : <Navigate to="/login" replace />
+                                    }
+                                />
+
+                                <Route
+                                    path="/carrito"
+                                    element={
+                                        sesion
+                                            ? <Carrito />
+                                            : <Navigate to="/login" replace />
+                                    }
+                                />
+
+                                <Route
+                                    path="*"
+                                    element={
+                                        <>
+                                            <h1>Página no encontrada</h1>
+                                            <Link to="/">
+                                                Volver al catálogo
+                                            </Link>
+                                        </>
+                                    }
+                                />
+                            </Routes>
+                        </main>
+
+                        <PiePagina alVolverAlInicio={volverAlInicio} />
+                    </div>
                 </ProveedorCarrito>
             </BrowserRouter>
         </SesionContext.Provider>

@@ -149,7 +149,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                         <input
                             type="search"
                             aria-label="Buscar por título"
-                            placeholder="Busca un videojuego por su nombre"
+                            placeholder="busca un videojuego"
                             value={filtros.busqueda}
                             onChange={(evento) =>
                                 dispatch({
