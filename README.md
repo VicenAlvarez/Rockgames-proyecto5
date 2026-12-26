@@ -1,61 +1,141 @@
 # Rockgames
 
-Catálogo de videojuegos para personas que quieren consultar títulos por género y plataforma y guardar los que les interesan. Cada ficha muestra la descripción, la edición, la plataforma, el género y el precio.
+Rockgames es una aplicación web para descubrir videojuegos, consultar sus características y guardar los títulos que interesan a cada usuario.
 
-El registro y el inicio de sesión permiten que cada cuenta gestione su propia lista de favoritos.
+El catálogo permite buscar y combinar filtros de género y plataforma. Las personas registradas pueden gestionar sus favoritos y preparar un carrito que permanece guardado en su cuenta.
+
+La aplicación está desarrollada con React en el frontend y Node.js en el backend. Los datos se almacenan en MongoDB Atlas.
 
 ## Enlaces
 
-- Web: https://rockgames-proyecto5.vercel.app/
-- API: https://rockgames-api.vercel.app/
-- Repositorio: https://github.com/VicenAlvarez/Rockgames-proyecto5
+- [Web publicada](https://rockgames-proyecto5.vercel.app/)
+- [API publicada](https://rockgames-api.vercel.app/)
+- [Repositorio de GitHub](https://github.com/VicenAlvarez/Rockgames-proyecto5)
 
-La web publicada funciona sin ejecutar los servidores locales.
+La web publicada funciona sin necesidad de arrancar los servidores locales.
 
 ## Funcionalidades
 
-- Consulta de un catálogo de 50 videojuegos.
+### Catálogo y fichas
+
+- Catálogo de 50 videojuegos.
 - Búsqueda por título sin distinguir mayúsculas ni tildes.
 - Filtros combinables de género y plataforma.
-- Restauración de los filtros y de la posición del catálogo al volver desde una ficha.
-- Fichas individuales con información e imágenes.
-- Registro e inicio de sesión.
-- Favoritos independientes para cada cuenta.
-- Protección de las operaciones de favoritos mediante JWT.
-- Mensajes de carga, errores y listas vacías.
-- Reintento de la consulta inicial de favoritos desde la ficha.
-- Diseño adaptable a ordenador y móvil.
+- Contador que se actualiza según los resultados.
+- Opción para limpiar los filtros.
+- Fichas individuales con descripción, edición, plataforma, género y precio.
+- Conservación de los filtros y de la posición del catálogo al volver desde una ficha.
+- Reinicio del catálogo al pulsar Rockgames: limpia la búsqueda y los filtros y vuelve al principio, sin cerrar la sesión ni modificar favoritos o carrito.
 
-La sesión se mantiene en memoria. Al recargar la página es necesario iniciar sesión de nuevo. Los favoritos permanecen guardados en MongoDB.
+### Registro e inicio de sesión
+
+El registro y el inicio de sesión utilizan una ventana compartida sobre el catálogo, adaptada a ordenador y móvil.
+
+La ventana puede cerrarse con la X o con Escape. También permite cambiar entre registro e inicio de sesión y recorrer sus controles con Tab y Mayús + Tab.
+
+Al crear una cuenta, la ventana se cierra y aparece una confirmación. Después, el usuario puede iniciar sesión.
+
+Al iniciar sesión, la ventana se cierra y la cabecera muestra los accesos personales, el correo y la opción de cerrar sesión.
+
+La sesión se mantiene en memoria. Al recargar la página es necesario iniciar sesión de nuevo. Los favoritos y el carrito permanecen guardados en MongoDB.
+
+### Favoritos
+
+- Lista independiente para cada cuenta.
+- Incorporación y eliminación de videojuegos.
+- Protección de las operaciones mediante autenticación.
+- Acceso a las fichas y al botón de añadir al carrito.
+- Mensaje específico cuando la lista está vacía.
+
+### Carrito
+
+Cada videojuego dispone de un botón para añadirlo desde el catálogo, su ficha o la lista de favoritos.
+
+- El botón muestra «Añadido» cuando el juego ya está en el carrito.
+- Un mismo videojuego no se incorpora varias veces.
+- Añadir un juego permite permanecer en la pantalla actual.
+- El carrito se guarda por usuario y se conserva al cerrar sesión.
+- La pantalla del carrito muestra los juegos, sus precios, el contador y el total.
+- Quitar un juego actualiza el contador y el importe.
+- Quitar un juego del carrito no lo elimina de favoritos.
+- Cuando el carrito está vacío, aparece un mensaje y se oculta el formulario de pago.
+- El acceso Carrito se oculta en la cabecera mientras se está dentro de esa pantalla.
+
+El formulario de pago contiene titular, número de tarjeta, fecha de caducidad, CVV y total a pagar.
+
+El botón «Realizar pago» no ejecuta ninguna operación. Los datos introducidos en ese formulario no se envían a la API ni se guardan en la base de datos. No hay integración con una pasarela de pago ni se generan pedidos o ventas desde la aplicación.
+
+### Diseño y navegación
+
+- Diseño adaptable a ordenador y móvil.
+- Filtros laterales en ordenador y filas deslizables en móvil.
+- Tarjetas adaptadas al espacio disponible.
+- Correo de la cabecera en una línea, con ajuste de tamaño según el espacio.
+- Mensajes de carga, error y listas vacías.
+- Opciones de reintento para recuperar consultas.
+- Footer con accesos al catálogo, favoritos y carrito.
+- Enlaces de registro e inicio de sesión en el footer cuando no hay una sesión abierta.
+- Botón «Volver arriba», que desplaza la página sin recargarla.
 
 ## Tecnologías
 
-El frontend utiliza React, React Router, Vite y CSS.
+| Parte | Tecnologías |
+| --- | --- |
+| Frontend | React, React Router y Vite |
+| Estilos | CSS, variables, Flexbox, Grid y media queries |
+| Backend | Node.js y Express |
+| Base de datos | MongoDB Atlas y Mongoose |
+| Contraseñas | bcryptjs |
+| Autenticación | jsonwebtoken |
+| Importación de datos | `fs` de Node.js y csv-parse |
+| Análisis del frontend | Oxlint |
+| Despliegue | Vercel |
 
-El backend utiliza Node.js, Express y Mongoose para acceder a MongoDB Atlas. Las contraseñas se almacenan mediante bcryptjs y la autenticación utiliza jsonwebtoken.
+`csv-parse` se utiliza para interpretar los CSV exportados desde el Excel.
 
-La importación utiliza fs para leer los archivos y csv-parse para interpretar los CSV. El análisis del código del frontend utiliza Oxlint.
+## Organización del proyecto
 
-## Estructura
+```text
+backend/
+├── config/          Conexión a MongoDB
+├── controllers/     Operaciones de usuarios, catálogo, favoritos y carrito
+├── data/            Libro Excel y archivos CSV
+├── middlewares/     Comprobación de la autenticación
+├── models/          Modelos de usuarios, videojuegos, clientes y ventas
+├── routes/          Rutas de la API
+├── seeds/           Importación de los datos
+└── index.js         Configuración y arranque de Express
 
-- `backend/config`: conexión a MongoDB.
-- `backend/controllers`: operaciones de usuarios, videojuegos y favoritos.
-- `backend/data`: libro Excel y archivos CSV.
-- `backend/middlewares`: comprobación de los tokens.
-- `backend/models`: modelos de usuarios, videojuegos, clientes y ventas.
-- `backend/routes`: rutas de la API.
-- `backend/seeds`: importación de los datos.
-- `frontend/public`: recursos públicos.
-- `frontend/src/components`: componentes reutilizables.
-- `frontend/src/context`: contexto de sesión.
-- `frontend/src/data`: direcciones de las imágenes.
-- `frontend/src/pages`: páginas y sus estilos.
-- `frontend/src/services`: peticiones a la API.
-- `frontend/vercel.json`: conexión con la API publicada y configuración de las rutas de React.
+frontend/
+├── public/          Recursos públicos
+├── src/
+│   ├── components/  Elementos compartidos de la interfaz
+│   ├── context/     Contextos de sesión y carrito
+│   ├── data/        Direcciones de las imágenes
+│   ├── pages/       Pantallas y sus estilos
+│   ├── services/    Peticiones a la API
+│   ├── App.jsx      Rutas y composición de la aplicación
+│   ├── main.jsx     Punto de entrada de React
+│   └── style.css    Variables y estilos generales
+├── vercel.json      Conexión con la API y rutas del despliegue
+└── vite.config.js   Configuración del entorno de desarrollo
+```
+
+Los componentes compartidos incluyen la cabecera, el footer, las tarjetas, la ventana de acceso y los controles del carrito.
+
+Los servicios agrupan las peticiones a la API. Los contextos permiten compartir la sesión y el estado del carrito entre las pantallas.
+
+### Uso de hooks
+
+- `useState`: estados de sesión, datos, carga y errores.
+- `useEffect`: consultas a la API y gestión del ciclo de vida de los componentes.
+- `useReducer`: cambios de los filtros del catálogo.
+- `useContext`: acceso a la sesión y al carrito desde los componentes.
+- `useRef`: referencias a elementos, gestión del foco y control de operaciones en curso.
 
 ## Datos y relaciones
 
-El libro `backend/data/proyecto5-videojuegos.xlsx` contiene 130 registros distribuidos en tres hojas:
+El archivo `backend/data/proyecto5-videojuegos.xlsx` contiene 130 registros distribuidos en tres hojas:
 
 | Hoja | Colección | Registros |
 | --- | --- | ---: |
@@ -65,93 +145,35 @@ El libro `backend/data/proyecto5-videojuegos.xlsx` contiene 130 registros distri
 
 Los títulos corresponden a videojuegos reales. Los precios, clientes y ventas son datos de demostración.
 
-Cada venta utiliza `codigoCliente` y `codigoVideojuego` en el CSV para identificar al cliente y al videojuego. Durante la importación, la semilla busca ambos documentos y guarda sus `ObjectId` en la venta.
+Cada venta identifica un cliente y un videojuego mediante los campos `codigoCliente` y `codigoVideojuego` del CSV. Durante la importación, la semilla obtiene los documentos correspondientes y guarda sus referencias `ObjectId`.
 
-La colección `usuarios` contiene las cuentas registradas en la aplicación. Cada usuario guarda referencias a sus videojuegos favoritos. Estas cuentas son independientes de los clientes ficticios del Excel.
+La colección `usuarios` contiene las cuentas registradas en la web. Cada usuario guarda referencias a sus videojuegos favoritos y a los de su carrito.
 
-Los tres CSV exportados desde el Excel están en `backend/data`. La semilla los lee con `fs`, interpreta el separador `;` y carga primero videojuegos y clientes, seguidos de las ventas.
+Las cuentas de la aplicación son independientes de los clientes del Excel.
 
-La importación actualiza o crea los documentos según su código. No elimina automáticamente los documentos que hayan dejado de aparecer en los CSV.
+La web utiliza videojuegos y usuarios. Clientes y ventas forman parte de los datos relacionados del proyecto y no tienen pantallas de gestión. El formulario visual de pago no modifica la colección de ventas.
 
-La web consulta videojuegos y usuarios. Clientes y ventas forman parte de los datos relacionados del proyecto y no tienen páginas de gestión en la aplicación.
+### Importación desde CSV
 
-## Preparación de una base de datos nueva
+Los tres CSV exportados desde el Excel se encuentran en `backend/data`.
 
-Este apartado es necesario únicamente para utilizar una base de datos propia y vacía. La base de datos del despliegue ya está preparada.
+La semilla:
 
-Necesitas Node.js 24.x, npm y una base de datos MongoDB Atlas accesible desde el equipo que realiza la preparación.
+1. Lee los archivos con `fs`.
+2. Interpreta el separador `;` mediante `csv-parse`.
+3. Comprueba los campos, los códigos y las relaciones.
+4. Importa primero videojuegos y clientes.
+5. Importa las ventas con las referencias correspondientes.
 
-### Colecciones e índices
-
-Con un usuario de preparación que pueda crear colecciones, índices e importar datos, crea la base de datos `Proyecto5` y estas colecciones en Atlas:
-
-- `videojuegos`
-- `clientes`
-- `ventas`
-- `usuarios`
-
-Configura los siguientes índices ascendentes y únicos:
-
-| Colección | Campo | Tipo |
-| --- | --- | --- |
-| `videojuegos` | `codigoVideojuego` | Ascendente, único |
-| `clientes` | `codigoCliente` | Ascendente, único |
-| `ventas` | `codigoVenta` | Ascendente, único |
-| `usuarios` | `email` | Ascendente, único |
-
-Los nombres de las colecciones y de la base de datos deben respetar las mayúsculas indicadas.
-
-El backend tiene desactivadas las opciones `autoCreate` y `autoIndex`. Por tanto, las colecciones y sus índices deben existir antes de utilizarlo con el usuario limitado.
-
-### Importación
-
-Desde la raíz del proyecto:
-
-```powershell
-cd backend
-npm install
-```
-
-Crea un archivo local `backend/.env.preparacion` con la conexión del usuario autorizado para importar:
-
-```dotenv
-DB_URL="tu_conexion_con_permisos_de_preparacion"
-```
-
-La conexión debe seleccionar la base de datos `Proyecto5`. El archivo `.env.preparacion` queda excluido de Git mediante la regla `.env.*`.
-
-Ejecuta la semilla:
-
-```powershell
-node --env-file=.env.preparacion seeds/seed-videojuegos.js
-```
-
-La semilla necesita los tres CSV de `backend/data`. Comprueba los datos y sus relaciones antes de importarlos.
-
-No es necesario ejecutarla cada vez que se arranca la aplicación. No utilices para esta operación el usuario limitado del backend.
-
-## Configuración del usuario de la aplicación
-
-El despliegue utiliza el usuario de MongoDB `rockgames_app`, con el rol personalizado `rockgames_backend`.
-
-Sus permisos efectivos son:
-
-| Base de datos | Colección | Acciones |
-| --- | --- | --- |
-| `Proyecto5` | `videojuegos` | `find` |
-| `Proyecto5` | `usuarios` | `find`, `insert`, `update` |
-
-El usuario puede consultar el catálogo, registrar cuentas, iniciar sesión y actualizar favoritos.
-
-No tiene permisos para borrar documentos, modificar videojuegos ni acceder a clientes y ventas. Quitar un favorito actualiza el documento del usuario; no borra el videojuego.
-
-Para reproducir esta configuración en otra base de datos, crea un usuario de aplicación con esos permisos y utiliza su conexión en `DB_URL`.
-
-Las credenciales de preparación y administración se mantienen separadas de las que utiliza la aplicación.
+La importación crea o actualiza los documentos según su código. No elimina automáticamente los documentos que hayan dejado de aparecer en los CSV.
 
 ## Ejecutar en local
 
-### Backend
+Se necesita Node.js 24.x, npm y una base de datos MongoDB preparada y accesible.
+
+Si se utiliza una base de datos nueva, debe completarse primero el apartado «Preparar una base de datos nueva».
+
+### 1. Backend
 
 Desde la raíz del proyecto:
 
@@ -160,13 +182,13 @@ cd backend
 npm install
 ```
 
-Si todavía no existe un archivo `.env`, copia el ejemplo:
+Si todavía no existe `backend/.env`, copia el archivo de ejemplo:
 
 ```powershell
 Copy-Item -LiteralPath '.env.example' -Destination '.env'
 ```
 
-Edita `backend/.env` y sustituye los valores de ejemplo:
+Edita `.env` con los valores de tu entorno:
 
 ```dotenv
 DB_URL="tu_conexion_del_usuario_de_aplicacion"
@@ -174,9 +196,7 @@ JWT_SECRET="tu_secreto_para_firmar_tokens"
 PORT=3000
 ```
 
-La conexión debe seleccionar la base de datos preparada. Utiliza un secreto propio para firmar los tokens.
-
-Los archivos `.env` y `.env.*` están excluidos de Git, salvo `.env.example`, que solo contiene valores de ejemplo.
+La conexión debe seleccionar la base de datos preparada. El secreto JWT debe ser propio.
 
 Arranca el backend:
 
@@ -184,11 +204,13 @@ Arranca el backend:
 npm run dev
 ```
 
-Deja abierta esa terminal. Con el puerto de ejemplo, el listado está disponible en:
+Deja abierta esa terminal. Con el puerto indicado, el catálogo de la API está disponible en:
 
+```text
 http://localhost:3000/api/videojuegos
+```
 
-### Frontend
+### 2. Frontend
 
 Abre otra terminal desde la raíz del proyecto:
 
@@ -200,57 +222,106 @@ npm run dev
 
 Abre la dirección que Vite muestra junto a `Local`, habitualmente:
 
+```text
 http://localhost:5173/
+```
 
-En desarrollo, Vite redirige las peticiones `/api` al backend en `http://localhost:3000`. Si cambias el puerto del backend, actualiza también el destino del proxy en `frontend/vite.config.js`.
+En desarrollo, Vite redirige las peticiones `/api` al backend en `http://localhost:3000`.
 
-Para probar los favoritos, crea una cuenta desde la web e inicia sesión.
+Si se cambia el puerto del backend, también debe actualizarse el destino del proxy en `frontend/vite.config.js`.
 
-### Detener la aplicación
+Para probar favoritos y carrito, crea una cuenta desde la web e inicia sesión.
+
+### Detener los servidores
 
 Pulsa `Ctrl + C` en cada terminal que esté ejecutando el frontend o el backend.
 
-Detener los servidores locales no detiene la web publicada.
+Detener los servidores locales no detiene la web publicada ni elimina los datos guardados en MongoDB.
 
-## Comandos disponibles
+## Preparar una base de datos nueva
 
-### Backend
+Este procedimiento solo es necesario para una base de datos propia y vacía. La base de datos del despliegue ya está preparada.
 
-Ejecuta estos comandos desde `backend`:
+### Colecciones e índices
 
-| Comando | Función |
+Con un usuario autorizado para crear colecciones, índices e importar datos, crea la base de datos `Proyecto5` y estas colecciones:
+
+- `videojuegos`
+- `clientes`
+- `ventas`
+- `usuarios`
+
+Configura los siguientes índices ascendentes y únicos:
+
+| Colección | Campo |
 | --- | --- |
-| `npm run dev` | Arranca el servidor cargando las variables de `.env`. |
-| `npm start` | Arranca el servidor con las variables del entorno. |
-| `npm run seed` | Importa los CSV utilizando la conexión de `.env`. |
+| `videojuegos` | `codigoVideojuego` |
+| `clientes` | `codigoCliente` |
+| `ventas` | `codigoVenta` |
+| `usuarios` | `email` |
 
-`npm run seed` requiere que el usuario configurado en `.env` tenga permisos de importación. Con el usuario limitado del backend, utiliza el procedimiento de preparación anterior con `.env.preparacion`.
+Respeta los nombres y las mayúsculas indicadas.
 
-### Frontend
+El backend tiene desactivadas las opciones `autoCreate` y `autoIndex`. Por ello, las colecciones y sus índices deben existir antes de utilizar el usuario limitado de la aplicación.
 
-Ejecuta estos comandos desde `frontend`:
+### Cargar los datos
 
-| Comando | Función |
-| --- | --- |
-| `npm run dev` | Inicia el servidor de desarrollo de Vite. |
-| `npm run lint` | Analiza el código con Oxlint. |
-| `npm run build` | Genera el frontend en `dist`. |
-| `npm run preview` | Permite previsualizar la compilación local. |
+Desde la carpeta `backend`, con las dependencias instaladas, crea un archivo local `.env.preparacion`:
 
-`npm run preview` no reproduce las reglas de conexión con la API configuradas en Vercel. Para probar la aplicación completa utiliza el entorno de desarrollo o la web publicada.
+```dotenv
+DB_URL="tu_conexion_con_permisos_de_preparacion"
+```
+
+La conexión debe seleccionar `Proyecto5`.
+
+Ejecuta:
+
+```powershell
+node --env-file=.env.preparacion seeds/seed-videojuegos.js
+```
+
+La semilla necesita los tres CSV de `backend/data`. No es necesario ejecutarla cada vez que se arranca la aplicación.
+
+El usuario limitado del backend no tiene permisos de importación. Para esta preparación se utiliza una conexión separada.
+
+## Permisos y autenticación
+
+El despliegue utiliza el usuario de MongoDB `rockgames_app`, con el rol personalizado `rockgames_backend`.
+
+Sus permisos son:
+
+| Base de datos | Colección | Acciones |
+| --- | --- | --- |
+| `Proyecto5` | `videojuegos` | `find` |
+| `Proyecto5` | `usuarios` | `find`, `insert`, `update` |
+
+Estos permisos permiten consultar el catálogo, registrar cuentas, iniciar sesión y actualizar favoritos y carrito.
+
+Quitar un juego de favoritos o del carrito modifica las referencias guardadas en el usuario. No elimina el videojuego del catálogo.
+
+El usuario de la aplicación no puede borrar documentos, modificar videojuegos ni acceder a clientes y ventas.
+
+Las contraseñas se almacenan mediante un hash generado con bcryptjs. Las respuestas de registro e inicio de sesión no incluyen la contraseña ni su hash.
+
+Las operaciones protegidas requieren un token JWT. Los tokens caducan en una hora.
+
+Los archivos `.env` y `.env.*` están excluidos de Git, salvo `.env.example`, que contiene valores de ejemplo. Las credenciales de administración e importación se mantienen separadas de las de la aplicación.
 
 ## Rutas de la API
 
 | Método | Ruta | Acceso | Función |
 | --- | --- | --- | --- |
 | GET | `/` | Público | Comprueba que la API responde y puede preparar la conexión. |
-| GET | `/api/videojuegos` | Público | Lista los videojuegos. |
-| GET | `/api/videojuegos/:codigoVideojuego` | Público | Obtiene una ficha. |
+| GET | `/api/videojuegos` | Público | Consulta el catálogo. |
+| GET | `/api/videojuegos/:codigoVideojuego` | Público | Consulta una ficha. |
 | POST | `/api/usuarios/registro` | Público | Crea una cuenta. |
-| POST | `/api/usuarios/login` | Público | Inicia sesión y devuelve el correo y el token. |
-| GET | `/api/usuarios/favoritos/videojuegos` | Autenticado | Consulta los favoritos de la cuenta. |
+| POST | `/api/usuarios/login` | Público | Inicia sesión. |
+| GET | `/api/usuarios/favoritos/videojuegos` | Autenticado | Consulta los favoritos. |
 | PUT | `/api/usuarios/favoritos/videojuegos/:codigoVideojuego` | Autenticado | Añade un favorito sin duplicarlo. |
 | DELETE | `/api/usuarios/favoritos/videojuegos/:codigoVideojuego` | Autenticado | Quita un favorito. |
+| GET | `/api/usuarios/carrito/videojuegos` | Autenticado | Consulta el carrito. |
+| PUT | `/api/usuarios/carrito/videojuegos/:codigoVideojuego` | Autenticado | Añade un juego al carrito sin duplicarlo. |
+| DELETE | `/api/usuarios/carrito/videojuegos/:codigoVideojuego` | Autenticado | Quita un juego del carrito. |
 
 Registro e inicio de sesión reciben un cuerpo JSON con `email` y `password`.
 
@@ -260,87 +331,135 @@ Las rutas protegidas requieren esta cabecera:
 Authorization: Bearer TU_TOKEN
 ```
 
-Los tokens caducan en una hora. Las respuestas de registro e inicio de sesión no incluyen la contraseña ni su hash.
+No existe una ruta de pago: el formulario de la interfaz no realiza peticiones.
+
+## Comandos disponibles
+
+### Backend
+
+Ejecutar desde `backend`:
+
+| Comando | Función |
+| --- | --- |
+| `npm run dev` | Arranca el servidor cargando las variables de `.env`. |
+| `npm start` | Arranca el servidor con las variables del entorno. |
+| `npm run seed` | Importa los CSV utilizando la conexión de `.env`. |
+
+`npm run seed` necesita permisos de importación. Si `.env` contiene la conexión del usuario limitado, utiliza el procedimiento de preparación con `.env.preparacion`.
+
+### Frontend
+
+Ejecutar desde `frontend`:
+
+| Comando | Función |
+| --- | --- |
+| `npm run dev` | Arranca Vite en desarrollo. |
+| `npm run lint` | Analiza el código con Oxlint. |
+| `npm run build` | Genera la compilación en `dist`. |
+| `npm run preview` | Previsualiza la compilación local. |
+
+`npm run preview` no reproduce las reglas de conexión con la API configuradas en Vercel. Para probar la aplicación completa, utiliza el entorno de desarrollo o la web publicada.
 
 ## Despliegue en Vercel
 
-El mismo repositorio está conectado a dos proyectos de Vercel, con la rama de producción `master`.
+El repositorio está conectado a dos proyectos de Vercel. Ambos utilizan `master` como rama de producción.
 
 ### Backend: rockgames-api
 
 - Carpeta raíz: `backend`.
-- Configuración de aplicación: Express.
+- Aplicación Express.
+- Node.js 24.x.
 - Variables privadas: `DB_URL` y `JWT_SECRET`.
-- `index.js` exporta la aplicación Express.
+- `index.js` exporta la aplicación.
 - Las peticiones esperan a que se prepare la conexión a MongoDB.
 - El puerto local solo se abre al ejecutar directamente `index.js`.
 
 ### Frontend: rockgames-proyecto5
 
 - Carpeta raíz: `frontend`.
-- Configuración de aplicación: Vite.
-- Compilación: `npm run build`.
+- Configuración de Vite.
+- Comando de compilación: `npm run build`.
 - Carpeta de salida: `dist`.
 - No necesita las credenciales de MongoDB ni el secreto JWT.
 
-El archivo `frontend/vercel.json` envía las peticiones `/api` a:
+`frontend/vercel.json` redirige las peticiones `/api` al backend publicado y permite abrir directamente las rutas de React.
 
-```text
-https://rockgames-api.vercel.app/api
-```
+Si cambia el dominio del backend, debe actualizarse esa configuración.
 
-También permite abrir y recargar directamente las rutas de React, como `/videojuegos/J008`.
+Los cambios subidos a `master` activan el proceso de despliegue de Vercel.
 
-Si se cambia el dominio del backend, hay que actualizar la regla correspondiente en ese archivo.
+### Acceso de red a MongoDB Atlas
 
-Los cambios subidos a la rama `master` activan el proceso de despliegue de Vercel.
+Atlas tiene configurado `0.0.0.0/0` para admitir conexiones desde las IP variables de Vercel.
 
-### Acceso de red a Atlas
-
-La lista de acceso de red de Atlas incluye `0.0.0.0/0` para admitir las conexiones desde las IP variables de Vercel.
-
-Esta regla permite intentar conexiones desde cualquier IP, pero sigue siendo obligatorio autenticarse. Afecta al acceso de red del proyecto de Atlas, no solo al usuario de la aplicación.
-
-El backend utiliza el usuario limitado descrito anteriormente. Las credenciales se configuran como variables privadas en Vercel y no se incluyen en el repositorio.
+La conexión sigue requiriendo autenticación y utiliza los permisos limitados del usuario de la aplicación. Las credenciales se configuran como variables privadas en Vercel.
 
 ## Comprobaciones realizadas
 
-Durante el desarrollo se han comprobado manualmente:
+Las pruebas funcionales se han realizado manualmente durante el desarrollo, en local y en la web publicada.
 
-- Registro correcto, correo inválido, contraseña demasiado corta y correo duplicado.
-- Inicio de sesión correcto y contraseña incorrecta.
-- Rechazo de peticiones sin token y con un token inválido.
-- Consulta, incorporación y eliminación de favoritos.
-- Ausencia de duplicados al guardar el mismo favorito varias veces.
-- Separación de los favoritos de dos cuentas.
-- Respuesta de videojuego no encontrado.
-- Mensajes de error al simular una conexión interrumpida.
-- Recuperación de la consulta de favoritos mediante Reintentar.
-- Arranque normal del backend y gestión del puerto ocupado.
-- Registro, inicio de sesión y favoritos con el usuario limitado.
-- Conservación del índice que impide registrar correos duplicados.
-
-En la web publicada, con ambos servidores locales apagados, se han comprobado:
+### Catálogo y navegación
 
 - Carga de los 50 videojuegos.
-- Apertura y recarga directa de una ficha.
-- Registro e inicio de sesión.
-- Consulta, incorporación y eliminación de favoritos.
-- Lista vacía de una cuenta nueva.
-- Combinación de búsqueda, género y plataforma.
-- Conservación de filtros y posición al volver de una ficha.
+- Búsqueda y combinación de filtros.
+- Actualización del contador.
 - Limpieza de filtros.
-- Cierre de sesión.
-- Redirección de `/favoritos` a `/login` sin sesión.
-- Catálogo y logos en PC.
-- Cabecera, catálogo, formularios, ficha y favoritos en una vista móvil de 390 píxeles.
+- Apertura y recarga directa de fichas.
+- Recuperación de filtros y posición al volver de una ficha.
+- Reinicio del catálogo al pulsar Rockgames sin cerrar la sesión.
 
-Los permisos efectivos de MongoDB se han consultado mediante `connectionStatus`, sin realizar operaciones destructivas.
+### Registro y acceso
 
-También se han ejecutado correctamente el análisis de Oxlint y la compilación con Vite.
+- Registro correcto.
+- Validación del correo y de la longitud mínima de la contraseña.
+- Rechazo de correos duplicados.
+- Inicio de sesión correcto y contraseña incorrecta.
+- Apertura de la ventana desde la cabecera, el footer y las acciones que requieren acceso.
+- Cierre con la X y con Escape.
+- Navegación con Tab y Mayús + Tab.
+- Cambio entre registro e inicio de sesión.
+- Cierre de sesión y protección de las rutas personales.
+
+### Favoritos y carrito
+
+- Incorporación y eliminación de favoritos.
+- Separación de los datos entre dos cuentas.
+- Incorporación al carrito desde catálogo, ficha y favoritos.
+- Ausencia de duplicados.
+- Actualización del estado «Añadido».
+- Conservación del carrito al cerrar sesión y volver a entrar.
+- Actualización del contador y del total al añadir o quitar juegos.
+- Conservación de favoritos al quitar juegos del carrito.
+- Mensaje de carrito vacío y ocultación del formulario.
+- Botón «Realizar pago» sin efectos sobre la navegación o el carrito.
+
+### Diseño y footer
+
+- Distribución de las pantallas en ordenador y móvil.
+- Comprobaciones en vistas móviles de 320 y 390 píxeles.
+- Filtros móviles deslizables.
+- Correo de la cabecera en una línea.
+- Juegos del carrito encima del formulario en móvil.
+- Footer con «Explora» y «Tu cuenta» en columnas en móvil.
+- Ocultación de «Tu cuenta» al iniciar sesión.
+- Enlaces del footer y retorno al catálogo.
+- «Volver arriba» sin recargar la página.
+- Ausencia de desplazamiento lateral en las vistas comprobadas.
+
+### API y herramientas
+
+- Rechazo de peticiones protegidas sin token o con un token inválido.
+- Respuestas de recurso no encontrado.
+- Mensajes de error y opciones de reintento.
+- Funcionamiento con el usuario limitado de MongoDB.
+- Consulta de los permisos efectivos sin operaciones destructivas.
+- Análisis del frontend con Oxlint sin errores ni avisos.
+- Compilación del frontend con Vite completada correctamente.
 
 ## Consideraciones
 
 Las imágenes se cargan desde direcciones externas y dependen de la disponibilidad de sus servidores.
 
-Los precios, clientes y ventas son datos de demostración. La aplicación permite consultar videojuegos y guardar favoritos; no implementa compras ni pagos.
+Los precios, clientes y ventas son datos de demostración.
+
+El carrito es persistente por usuario. El formulario de pago es únicamente visual: no procesa cobros, no guarda datos de tarjetas y no genera pedidos.
