@@ -9,6 +9,8 @@ const formatoPrecio = new Intl.NumberFormat("es-ES", {
     currency: "EUR",
 });
 
+const imagenAlternativa = "/imagen-no-disponible.svg";
+
 function ElementoCarrito({ videojuego }) {
     const {
         actualizandoCarrito,
@@ -20,6 +22,7 @@ function ElementoCarrito({ videojuego }) {
 
     const codigo = encodeURIComponent(videojuego.codigoVideojuego);
     const imagenes = imagenesVideojuegos[videojuego.codigoVideojuego];
+    const mostrarAlternativa = !imagenes?.logo || logoNoDisponible;
 
     async function pulsarQuitar() {
         if (actualizandoCarrito || quitando) {
@@ -43,22 +46,32 @@ function ElementoCarrito({ videojuego }) {
             >
                 <div
                     className="tarjeta-videojuego__portada carrito__logo"
-                    data-codigo={videojuego.codigoVideojuego}
+                    data-codigo={
+                        mostrarAlternativa
+                            ? undefined
+                            : videojuego.codigoVideojuego
+                    }
                     aria-hidden="true"
                 >
-                    {imagenes?.logo && !logoNoDisponible && (
-                        <img
-                            className={
-                                imagenes.logoBlanco
-                                    ? "tarjeta-videojuego__logo-blanco"
-                                    : undefined
+                    <img
+                        className={
+                            !mostrarAlternativa && imagenes?.logoBlanco
+                                ? "tarjeta-videojuego__logo-blanco"
+                                : undefined
+                        }
+                        src={
+                            mostrarAlternativa
+                                ? imagenAlternativa
+                                : imagenes.logo
+                        }
+                        alt=""
+                        loading="lazy"
+                        onError={() => {
+                            if (!mostrarAlternativa) {
+                                setLogoNoDisponible(true);
                             }
-                            src={imagenes.logo}
-                            alt=""
-                            loading="lazy"
-                            onError={() => setLogoNoDisponible(true)}
-                        />
-                    )}
+                        }}
+                    />
                 </div>
 
                 <div className="carrito__informacion">

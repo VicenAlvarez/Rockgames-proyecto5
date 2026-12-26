@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import BotonCarrito from "../components/BotonCarrito.jsx";
 import { SesionContext } from "../context/SesionContext.js";
 import { imagenesVideojuegos } from "../data/imagenesVideojuegos.js";
@@ -16,18 +16,36 @@ const formatoPrecio = new Intl.NumberFormat("es-ES", {
     currency: "EUR",
 });
 
+const imagenAlternativa = "/imagen-no-disponible.svg";
+
 function FichaVideojuego() {
     const { codigoVideojuego } = useParams();
+    const ubicacion = useLocation();
+    const rutaRecibida = ubicacion.state?.rutaCatalogo;
 
-    return <DetalleVideojuego key={codigoVideojuego} codigo={codigoVideojuego} />;
+    const rutaCatalogo =
+        typeof rutaRecibida === "string" &&
+        (rutaRecibida === "/" || rutaRecibida.startsWith("/?"))
+            ? rutaRecibida
+            : "/";
+
+    return (
+        <DetalleVideojuego
+            key={codigoVideojuego}
+            codigo={codigoVideojuego}
+            rutaCatalogo={rutaCatalogo}
+        />
+    );
 }
 
-function DetalleVideojuego({ codigo }) {
+function DetalleVideojuego({ codigo, rutaCatalogo }) {
     const { sesion, setSesion } = useContext(SesionContext);
     const [videojuego, setVideojuego] = useState(null);
     const [error, setError] = useState("");
     const [caratulaNoDisponible, setCaratulaNoDisponible] = useState(false);
+
     const caratula = imagenesVideojuegos[codigo]?.caratula;
+    const mostrarAlternativa = !caratula || caratulaNoDisponible;
 
     useEffect(() => {
         const controlador = new AbortController();
@@ -54,7 +72,7 @@ function DetalleVideojuego({ codigo }) {
 
     return (
         <>
-            <Link to="/">Volver al catálogo</Link>
+            <Link to={rutaCatalogo}>Volver al catálogo</Link>
 
             {error && <p role="alert">{error}</p>}
 
@@ -66,18 +84,24 @@ function DetalleVideojuego({ codigo }) {
                 <article className="ficha-videojuego">
                     <h1>{videojuego.titulo}</h1>
 
-                    {caratula && !caratulaNoDisponible && (
-                        <img
-                            className="ficha-videojuego__caratula"
-                            src={caratula}
-                            alt={`Carátula de ${videojuego.titulo}, edición ${videojuego.edicion}`}
-                            onError={() => setCaratulaNoDisponible(true)}
-                        />
-                    )}
-
-                    {caratulaNoDisponible && (
-                        <p role="status">No se pudo cargar la carátula.</p>
-                    )}
+                    <img
+                        className="ficha-videojuego__caratula"
+                        src={
+                            mostrarAlternativa
+                                ? imagenAlternativa
+                                : caratula
+                        }
+                        alt={
+                            mostrarAlternativa
+                                ? `Carátula no disponible de ${videojuego.titulo}`
+                                : `Carátula de ${videojuego.titulo}, edición ${videojuego.edicion}`
+                        }
+                        onError={() => {
+                            if (!mostrarAlternativa) {
+                                setCaratulaNoDisponible(true);
+                            }
+                        }}
+                    />
 
                     <p className="ficha-videojuego__descripcion">
                         {videojuego.descripcion}

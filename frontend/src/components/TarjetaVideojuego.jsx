@@ -9,35 +9,49 @@ const formatoPrecio = new Intl.NumberFormat("es-ES", {
     currency: "EUR",
 });
 
-function TarjetaVideojuego({ videojuego }) {
+const imagenAlternativa = "/imagen-no-disponible.svg";
+
+function TarjetaVideojuego({ videojuego, rutaCatalogo = "/" }) {
     const [logoNoDisponible, setLogoNoDisponible] = useState(false);
     const codigo = encodeURIComponent(videojuego.codigoVideojuego);
     const imagenes = imagenesVideojuegos[videojuego.codigoVideojuego];
+    const mostrarAlternativa = !imagenes?.logo || logoNoDisponible;
 
     return (
         <article className="tarjeta-videojuego">
             <Link
                 className="tarjeta-videojuego__enlace"
                 to={`/videojuegos/${codigo}`}
+                state={{ rutaCatalogo }}
             >
                 <div
                     className="tarjeta-videojuego__portada"
-                    data-codigo={videojuego.codigoVideojuego}
+                    data-codigo={
+                        mostrarAlternativa
+                            ? undefined
+                            : videojuego.codigoVideojuego
+                    }
                     aria-hidden="true"
                 >
-                    {imagenes?.logo && !logoNoDisponible && (
-                        <img
-                            className={
-                                imagenes.logoBlanco
-                                    ? "tarjeta-videojuego__logo-blanco"
-                                    : undefined
+                    <img
+                        className={
+                            !mostrarAlternativa && imagenes?.logoBlanco
+                                ? "tarjeta-videojuego__logo-blanco"
+                                : undefined
+                        }
+                        src={
+                            mostrarAlternativa
+                                ? imagenAlternativa
+                                : imagenes.logo
+                        }
+                        alt=""
+                        loading="lazy"
+                        onError={() => {
+                            if (!mostrarAlternativa) {
+                                setLogoNoDisponible(true);
                             }
-                            src={imagenes.logo}
-                            alt=""
-                            loading="lazy"
-                            onError={() => setLogoNoDisponible(true)}
-                        />
-                    )}
+                        }}
+                    />
                 </div>
 
                 <div className="tarjeta-videojuego__informacion">

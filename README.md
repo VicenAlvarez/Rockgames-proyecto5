@@ -24,8 +24,37 @@ La web publicada funciona sin necesidad de arrancar los servidores locales.
 - Contador que se actualiza según los resultados.
 - Opción para limpiar los filtros.
 - Fichas individuales con descripción, edición, plataforma, género y precio.
-- Conservación de los filtros y de la posición del catálogo al volver desde una ficha.
+- Filtros guardados en la URL para conservarlos al recargar y compartir búsquedas.
+- Recuperación de los filtros al volver de una ficha mediante el enlace del catálogo o la flecha Atrás del navegador.
+- Conservación de la posición guardada del catálogo al regresar de una ficha durante la navegación.
 - Reinicio del catálogo al pulsar Rockgames: limpia la búsqueda y los filtros y vuelve al principio, sin cerrar la sesión ni modificar favoritos o carrito.
+- Imagen alternativa local cuando falta un logo o una carátula, o cuando falla su carga.
+
+### Filtros en la URL
+
+La dirección del catálogo representa los filtros seleccionados mediante estos parámetros:
+
+| Parámetro | Contenido |
+| --- | --- |
+| `q` | Texto de búsqueda |
+| `genero` | Género seleccionado |
+| `plataforma` | Plataforma seleccionada |
+
+Por ejemplo:
+
+```text
+/?q=sports&genero=Deportes&plataforma=PS4+y+PS5
+```
+
+La URL es la fuente de los filtros. React Router permite leerlos y actualizarlos con `useSearchParams`, sin mantener otro estado independiente para esos mismos valores.
+
+Al abrir el enlace en otra pestaña o recargarlo, se recuperan la búsqueda y las selecciones.
+
+Los cambios de filtros sustituyen la entrada actual del historial para evitar generar una entrada por cada letra escrita. Entrar en una ficha y volver con Atrás permite regresar a la dirección filtrada.
+
+El enlace «Volver al catálogo» de una ficha abierta desde el catálogo también recupera la dirección de origen. Si la ficha se abre directamente o desde favoritos o carrito, ese enlace lleva al catálogo sin filtros.
+
+«Limpiar filtros» elimina los parámetros de búsqueda, género y plataforma. Pulsar Rockgames lleva a la dirección principal y reinicia el catálogo.
 
 ### Registro e inicio de sesión
 
@@ -77,6 +106,20 @@ El botón «Realizar pago» no ejecuta ninguna operación. Los datos introducido
 - Enlaces de registro e inicio de sesión en el footer cuando no hay una sesión abierta.
 - Botón «Volver arriba», que desplaza la página sin recargarla.
 
+### Imágenes no disponibles
+
+Las tarjetas, las fichas y los elementos del carrito comprueban si existe una imagen antes de utilizarla.
+
+Si falta la dirección o el navegador informa de un error al cargarla, se muestra el recurso local:
+
+```text
+frontend/public/imagen-no-disponible.svg
+```
+
+Esta alternativa mantiene disponible la información y las acciones del videojuego sin depender de otro servidor de imágenes.
+
+Los logos de catálogo y favoritos comparten el mismo componente de tarjeta.
+
 ## Tecnologías
 
 | Parte | Tecnologías |
@@ -107,7 +150,7 @@ backend/
 └── index.js         Configuración y arranque de Express
 
 frontend/
-├── public/          Recursos públicos
+├── public/          Recursos públicos e imagen alternativa local
 ├── src/
 │   ├── components/  Elementos compartidos de la interfaz
 │   ├── context/     Contextos de sesión y carrito
@@ -129,9 +172,12 @@ Los servicios agrupan las peticiones a la API. Los contextos permiten compartir 
 
 - `useState`: estados de sesión, datos, carga y errores.
 - `useEffect`: consultas a la API y gestión del ciclo de vida de los componentes.
-- `useReducer`: cambios de los filtros del catálogo.
 - `useContext`: acceso a la sesión y al carrito desde los componentes.
 - `useRef`: referencias a elementos, gestión del foco y control de operaciones en curso.
+- `useSearchParams`, de React Router: lectura y actualización de los filtros en la URL.
+- `useLocation`, de React Router: recuperación de la dirección de retorno recibida al abrir una ficha.
+- `useParams`, de React Router: lectura del código del videojuego de una ficha.
+- `useNavigate`, de React Router: navegación tras completar o cerrar el acceso.
 
 ## Datos y relaciones
 
@@ -301,6 +347,8 @@ Quitar un juego de favoritos o del carrito modifica las referencias guardadas en
 
 El usuario de la aplicación no puede borrar documentos, modificar videojuegos ni acceder a clientes y ventas.
 
+La aplicación no incluye roles de administrador ni operaciones para cambiar los roles de otras cuentas. Las operaciones personales utilizan la identidad obtenida del token.
+
 Las contraseñas se almacenan mediante un hash generado con bcryptjs. Las respuestas de registro e inicio de sesión no incluyen la contraseña ni su hash.
 
 Las operaciones protegidas requieren un token JWT. Los tokens caducan en una hora.
@@ -382,7 +430,11 @@ El repositorio está conectado a dos proyectos de Vercel. Ambos utilizan `master
 - Carpeta de salida: `dist`.
 - No necesita las credenciales de MongoDB ni el secreto JWT.
 
-`frontend/vercel.json` redirige las peticiones `/api` al backend publicado y permite abrir directamente las rutas de React.
+En desarrollo, la conexión con el backend utiliza el proxy de Vite.
+
+En producción, `frontend/vercel.json` redirige las peticiones `/api` al backend publicado. Por tanto, la web desplegada no depende del proxy de desarrollo.
+
+Ese archivo también permite abrir directamente las rutas de React y las direcciones del catálogo con filtros.
 
 Si cambia el dominio del backend, debe actualizarse esa configuración.
 
@@ -396,7 +448,7 @@ La conexión sigue requiriendo autenticación y utiliza los permisos limitados d
 
 ## Comprobaciones realizadas
 
-Las pruebas funcionales se han realizado manualmente durante el desarrollo, en local y en la web publicada.
+Las pruebas funcionales se han realizado manualmente durante el desarrollo. Las mejoras más recientes deben comprobarse también en la web publicada después de su despliegue.
 
 ### Catálogo y navegación
 
@@ -406,7 +458,17 @@ Las pruebas funcionales se han realizado manualmente durante el desarrollo, en l
 - Limpieza de filtros.
 - Apertura y recarga directa de fichas.
 - Recuperación de filtros y posición al volver de una ficha.
-- Reinicio del catálogo al pulsar Rockgames sin cerrar la sesión.
+- Reinicio del catálogo al pulsar Rockgames sin cerrar la sesión ni modificar el carrito.
+
+Para los filtros en la URL se ha comprobado en local:
+
+- Actualización de los parámetros de búsqueda, género y plataforma.
+- Conservación de los filtros al recargar.
+- Apertura de una dirección filtrada en una pestaña nueva.
+- Regreso desde una ficha mediante «Volver al catálogo».
+- Regreso desde una ficha mediante Atrás del navegador.
+- Eliminación de los parámetros al limpiar filtros o pulsar Rockgames.
+- Funcionamiento de los filtros en móvil sin cambiar el diseño.
 
 ### Registro y acceso
 
@@ -433,6 +495,18 @@ Las pruebas funcionales se han realizado manualmente durante el desarrollo, en l
 - Mensaje de carrito vacío y ocultación del formulario.
 - Botón «Realizar pago» sin efectos sobre la navegación o el carrito.
 
+### Imágenes
+
+En local se ha bloqueado temporalmente la carga de imágenes desde las herramientas del navegador para comprobar:
+
+- Sustitución del logo por la imagen alternativa en el catálogo.
+- Sustitución de la carátula en la ficha.
+- Sustitución del logo en favoritos y carrito.
+- Conservación de los títulos, datos, precios y acciones.
+- Recuperación del logo original al desactivar el bloqueo y recargar.
+
+Los bloqueos utilizados durante estas pruebas no forman parte del código del proyecto.
+
 ### Diseño y footer
 
 - Distribución de las pantallas en ordenador y móvil.
@@ -453,12 +527,14 @@ Las pruebas funcionales se han realizado manualmente durante el desarrollo, en l
 - Mensajes de error y opciones de reintento.
 - Funcionamiento con el usuario limitado de MongoDB.
 - Consulta de los permisos efectivos sin operaciones destructivas.
+- Cancelación de las consultas que utilizan `AbortController` al desmontar sus componentes.
 - Análisis del frontend con Oxlint sin errores ni avisos.
 - Compilación del frontend con Vite completada correctamente.
+- Carga de la web pública con los servidores locales apagados.
 
 ## Consideraciones
 
-Las imágenes se cargan desde direcciones externas y dependen de la disponibilidad de sus servidores.
+Las imágenes originales se cargan desde direcciones externas y dependen de la disponibilidad de sus servidores. Si faltan o no pueden cargarse, se utiliza la imagen alternativa local.
 
 Los precios, clientes y ventas son datos de demostración.
 

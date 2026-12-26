@@ -1,0 +1,50 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="480"
+    height="360"
+    viewBox="0 0 480 360"
+>
+    <title>Imagen no disponible</title>
+
+    <rect
+        width="480"
+        height="360"
+        rx="24"
+        fill="#142039"
+    />
+
+    <g
+        fill="none"
+        stroke="#f0f4ff"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <rect
+            x="160"
+            y="86"
+            width="160"
+            height="120"
+            rx="12"
+        />
+
+        <circle
+            cx="205"
+            cy="122"
+            r="12"
+        />
+
+        <path d="M168 194 216 150 248 178 276 154 312 190" />
+    </g>
+
+    <text
+        x="240"
+        y="262"
+        fill="#f0f4ff"
+        font-family="system-ui, sans-serif"
+        font-size="26"
+        text-anchor="middle"
+    >
+        Imagen no disponible
+    </text>
+</svg>

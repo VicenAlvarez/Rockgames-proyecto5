@@ -1,13 +1,8 @@
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import TarjetaVideojuego from "../components/TarjetaVideojuego.jsx";
 import { obtenerVideojuegos } from "../services/videojuegos.js";
 import "./Catalogo.css";
-
-const filtrosIniciales = {
-    busqueda: "",
-    genero: "",
-    plataforma: "",
-};
 
 const generosDestacados = [
     "Acción y aventura",
@@ -16,21 +11,6 @@ const generosDestacados = [
     "Conducción",
     "Plataformas",
 ];
-
-function reducirFiltros(estado, accion) {
-    switch (accion.tipo) {
-        case "cambiarBusqueda":
-            return { ...estado, busqueda: accion.valor };
-        case "cambiarGenero":
-            return { ...estado, genero: accion.valor };
-        case "cambiarPlataforma":
-            return { ...estado, plataforma: accion.valor };
-        case "limpiar":
-            return filtrosIniciales;
-        default:
-            return estado;
-    }
-}
 
 function normalizarTexto(texto) {
     return texto
@@ -52,13 +32,27 @@ function cerrarMenu(evento) {
 }
 
 function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
-    const [filtros, dispatch] = useReducer(
-        reducirFiltros,
-        estadoCatalogo.filtros
-    );
+    const [parametros, setParametros] = useSearchParams();
     const [videojuegos, setVideojuegos] = useState(null);
     const [error, setError] = useState("");
-    const posicionGuardada = estadoCatalogo.posicion;
+
+    const filtros = {
+        busqueda: parametros.get("q") ?? "",
+        genero: parametros.get("genero") ?? "",
+        plataforma: parametros.get("plataforma") ?? "",
+    };
+
+    const mismosFiltros =
+        filtros.busqueda === estadoCatalogo.filtros.busqueda &&
+        filtros.genero === estadoCatalogo.filtros.genero &&
+        filtros.plataforma === estadoCatalogo.filtros.plataforma;
+
+    const posicionGuardada = mismosFiltros
+        ? estadoCatalogo.posicion
+        : 0;
+
+    const consulta = parametros.toString();
+    const rutaCatalogo = consulta ? `/?${consulta}` : "/";
 
     useEffect(() => {
         const controlador = new AbortController();
@@ -92,6 +86,47 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
             });
         }
     }, [videojuegos, posicionGuardada]);
+
+    function actualizarFiltros(accion) {
+        setParametros(
+            (actuales) => {
+                const nuevos = new URLSearchParams(actuales);
+
+                if (accion.tipo === "limpiar") {
+                    nuevos.delete("q");
+                    nuevos.delete("genero");
+                    nuevos.delete("plataforma");
+
+                    return nuevos;
+                }
+
+                let campo;
+
+                switch (accion.tipo) {
+                    case "cambiarBusqueda":
+                        campo = "q";
+                        break;
+                    case "cambiarGenero":
+                        campo = "genero";
+                        break;
+                    case "cambiarPlataforma":
+                        campo = "plataforma";
+                        break;
+                    default:
+                        return nuevos;
+                }
+
+                if (accion.valor) {
+                    nuevos.set(campo, accion.valor);
+                } else {
+                    nuevos.delete(campo);
+                }
+
+                return nuevos;
+            },
+            { replace: true }
+        );
+    }
 
     function guardarPosicion() {
         setEstadoCatalogo({
@@ -152,7 +187,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                             placeholder="busca un videojuego"
                             value={filtros.busqueda}
                             onChange={(evento) =>
-                                dispatch({
+                                actualizarFiltros({
                                     tipo: "cambiarBusqueda",
                                     valor: evento.target.value,
                                 })
@@ -193,7 +228,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                                         type="button"
                                         aria-pressed={filtros.genero === genero}
                                         onClick={() =>
-                                            dispatch({
+                                            actualizarFiltros({
                                                 tipo: "cambiarGenero",
                                                 valor: genero,
                                             })
@@ -217,7 +252,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                                             filtros.plataforma === plataforma
                                         }
                                         onClick={() =>
-                                            dispatch({
+                                            actualizarFiltros({
                                                 tipo: "cambiarPlataforma",
                                                 valor:
                                                     filtros.plataforma === plataforma
@@ -236,7 +271,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                                     className="buscador-catalogo__reiniciar"
                                     type="button"
                                     onClick={() =>
-                                        dispatch({ tipo: "limpiar" })
+                                        actualizarFiltros({ tipo: "limpiar" })
                                     }
                                 >
                                     Limpiar filtros
@@ -258,7 +293,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                                     type="button"
                                     aria-pressed={filtros.genero === ""}
                                     onClick={() =>
-                                        dispatch({
+                                        actualizarFiltros({
                                             tipo: "cambiarGenero",
                                             valor: "",
                                         })
@@ -274,7 +309,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                                         type="button"
                                         aria-pressed={filtros.genero === genero}
                                         onClick={() =>
-                                            dispatch({
+                                            actualizarFiltros({
                                                 tipo: "cambiarGenero",
                                                 valor: genero,
                                             })
@@ -319,7 +354,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                                                     filtros.genero === genero
                                                 }
                                                 onClick={(evento) => {
-                                                    dispatch({
+                                                    actualizarFiltros({
                                                         tipo: "cambiarGenero",
                                                         valor: genero,
                                                     });
@@ -368,7 +403,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                                                     filtros.plataforma === plataforma
                                                 }
                                                 onClick={(evento) => {
-                                                    dispatch({
+                                                    actualizarFiltros({
                                                         tipo: "cambiarPlataforma",
                                                         valor: plataforma,
                                                     });
@@ -387,7 +422,7 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                                         className="buscador-catalogo__reiniciar"
                                         type="button"
                                         onClick={() =>
-                                            dispatch({ tipo: "limpiar" })
+                                            actualizarFiltros({ tipo: "limpiar" })
                                         }
                                     >
                                         Limpiar filtros
@@ -429,7 +464,10 @@ function Catalogo({ estadoCatalogo, setEstadoCatalogo }) {
                         >
                             {videojuegosFiltrados.map((videojuego) => (
                                 <li key={videojuego.codigoVideojuego}>
-                                    <TarjetaVideojuego videojuego={videojuego} />
+                                    <TarjetaVideojuego
+                                        videojuego={videojuego}
+                                        rutaCatalogo={rutaCatalogo}
+                                    />
                                 </li>
                             ))}
                         </ul>
