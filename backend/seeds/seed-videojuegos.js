@@ -20,12 +20,15 @@ async function leerCsv(nombreArchivo) {
     });
 }
 
-function validarDatos(Modelo, datos, campos) {
+async function validarDatos(Modelo, datos, campos) {
     const documento = new Modelo(datos);
-    const error = documento.validateSync(campos);
 
-    if (error) {
-        throw new Error(`Datos incorrectos en ${Modelo.modelName}: ${error.message}`);
+    try {
+        await documento.validate(campos);
+    } catch (error) {
+        throw new Error(
+            `Datos incorrectos en ${Modelo.modelName}: ${error.message}`
+        );
     }
 }
 
@@ -98,10 +101,15 @@ async function importarDatos() {
     const total = videojuegos.length + clientes.length + ventas.length;
 
     if (total < 100) {
-        throw new Error(`Hay ${total} registros. Se necesitan al menos 100 en conjunto.`);
+        throw new Error(
+            `Hay ${total} registros. Se necesitan al menos 100 en conjunto.`
+        );
     }
 
-    const codigosVideojuego = comprobarCodigos(videojuegos, "codigoVideojuego");
+    const codigosVideojuego = comprobarCodigos(
+        videojuegos,
+        "codigoVideojuego"
+    );
     const codigosCliente = comprobarCodigos(clientes, "codigoCliente");
     comprobarCodigos(ventas, "codigoVenta");
 
@@ -110,20 +118,26 @@ async function importarDatos() {
             throw new Error(`Falta el precio en ${fila.codigoVideojuego}.`);
         }
 
-        validarDatos(Videojuego, fila);
+        await validarDatos(Videojuego, fila);
     }
 
     for (const fila of clientes) {
-        validarDatos(Cliente, fila);
+        await validarDatos(Cliente, fila);
     }
 
-    const ventasPreparadas = ventas.map((fila) => {
+    const ventasPreparadas = [];
+
+    for (const fila of ventas) {
         if (!codigosCliente.has(fila.codigoCliente)) {
-            throw new Error(`La venta ${fila.codigoVenta} tiene un cliente desconocido.`);
+            throw new Error(
+                `La venta ${fila.codigoVenta} tiene un cliente desconocido.`
+            );
         }
 
         if (!codigosVideojuego.has(fila.codigoVideojuego)) {
-            throw new Error(`La venta ${fila.codigoVenta} tiene un videojuego desconocido.`);
+            throw new Error(
+                `La venta ${fila.codigoVenta} tiene un videojuego desconocido.`
+            );
         }
 
         if (!fila.importe) {
@@ -135,10 +149,14 @@ async function importarDatos() {
             fecha: leerFecha(fila.fecha, fila.codigoVenta),
         };
 
-        validarDatos(Venta, venta, ["codigoVenta", "fecha", "importe"]);
+        await validarDatos(Venta, venta, [
+            "codigoVenta",
+            "fecha",
+            "importe",
+        ]);
 
-        return venta;
-    });
+        ventasPreparadas.push(venta);
+    }
 
     if (!process.env.DB_URL?.trim()) {
         throw new Error("Falta configurar DB_URL.");
@@ -160,7 +178,12 @@ async function importarDatos() {
     }
 
     for (const fila of clientes) {
-        const cliente = await guardarPorCodigo(Cliente, "codigoCliente", fila);
+        const cliente = await guardarPorCodigo(
+            Cliente,
+            "codigoCliente",
+            fila
+        );
+
         idsCliente.set(cliente.codigoCliente, cliente._id);
     }
 
